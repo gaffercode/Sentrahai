@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 
+import SiteAnalytics from '@/components/Analytics'
 import { MotionProvider } from '@/components/MotionProvider'
 import SmoothScrollProvider from '@/components/SmoothScrollProvider'
 import { buildOrganizationGraph } from '@/lib/seo'
@@ -20,6 +21,12 @@ const inter = Inter({
   variable: '--font-inter',
   display: 'swap',
 })
+
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim()
+const yandexVerification = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION?.trim()
+const verificationOther: Record<string, string> = {}
+if (bingVerification) verificationOther['msvalidate.01'] = bingVerification
+if (yandexVerification) verificationOther['yandex-verification'] = yandexVerification
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sentrahai.com'),
@@ -58,6 +65,7 @@ export const metadata: Metadata = {
   },
   verification: {
     google: '_Ha7v-xuoFfZ-vq7kkYBy5MOO83iO0gWV7uisS89rFs',
+    ...(Object.keys(verificationOther).length > 0 ? { other: verificationOther } : {}),
   },
 }
 
@@ -90,6 +98,7 @@ export default function RootLayout({
         />
         <SmoothScrollProvider />
         <MotionProvider>{children}</MotionProvider>
+        <SiteAnalytics />
         <SpeedInsights />
       </body>
     </html>

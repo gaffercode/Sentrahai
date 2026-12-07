@@ -138,10 +138,15 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold font-jakarta mb-3">8. Cookie</h2>
+            <h2 className="text-xl font-bold font-jakarta mb-3">8. Cookie &amp; Analitik Web</h2>
             <p>
-              Website ini menggunakan cookie teknis yang diperlukan untuk fungsi dasar situs. Kami
-              tidak menggunakan cookie pelacakan pihak ketiga atau cookie iklan.
+              Website ini menggunakan cookie teknis untuk fungsi dasar situs serta analitik web
+              agregat dan anonim (Vercel Web Analytics, Vercel Speed Insights, dan jika diaktifkan
+              pada lingkungan produksi: Google Analytics 4 dengan Google Signals &amp; personalisasi
+              iklan dinonaktifkan serta Microsoft Clarity) guna memahami performa halaman dan
+              pengalaman pengguna. Sesuai kebijakan <strong>Zero PHI</strong>, analitik tidak pernah
+              mengumpulkan data kesehatan pasien, tidak digunakan untuk penargetan iklan pihak
+              ketiga, dan tidak menjual data pengguna.
             </p>
           </section>
 
