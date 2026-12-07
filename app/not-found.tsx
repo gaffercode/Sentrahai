@@ -16,7 +16,7 @@ const RECOVERY_LINKS = [
   {
     href: '/sentrapedia',
     label: 'Sentrapedia',
-    description: 'Kompendium 144 kondisi klinis SKDI 4A dan pemetaan ICD-10 layanan primer.',
+    description: 'Kompendium 144 topik klinis dan pemetaan ICD-10 layanan primer.',
   },
   {
     href: '/ekosistem',

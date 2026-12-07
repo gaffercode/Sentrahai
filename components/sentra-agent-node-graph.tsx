@@ -216,7 +216,7 @@ export default function SentraAgentNodeGraph({ className = '' }: { className?: s
                   }}
                 >
                   <span style={{ fontSize: 8, color: 'rgba(255,255,255,0.45)' }}>
-                    144 Penyakit SKDI 4A FKTP
+                    144 Topik Klinis FKTP
                   </span>
                 </div>
               </div>
@@ -234,13 +234,13 @@ export default function SentraAgentNodeGraph({ className = '' }: { className?: s
                     style={{ background: '#b8ac99' }}
                   />
                   <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.4)' }}>
-                    Standard
+                    PPK FKTP
                   </span>
                 </div>
                 <span
                   style={{ fontSize: 9, color: 'rgba(255,255,255,0.7)', fontWeight: 500 }}
                 >
-                  Permenkes 5/2014
+                  KMK 1186/2022 jo. 1936/2022
                 </span>
               </div>
               {/* Universal AI API / Integration */}
@@ -487,7 +487,7 @@ export default function SentraAgentNodeGraph({ className = '' }: { className?: s
                 display: 'block',
               }}
             >
-              <strong className="text-accent">Diagnosis 4A:</strong> Preeklamsia Berat (O14.9).
+              <strong className="text-accent">Contoh topik:</strong> Preeklamsia Berat (O14.9).
               <br />
               <strong className="text-foreground/80">Grounding AI:</strong> Claude, Gemini & GPT tersinkron dosis MgSO4 & kriteria rujukan FKTP.
             </span>

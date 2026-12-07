@@ -91,7 +91,7 @@ test('public/llms.txt and public/llms-full.txt exist and satisfy formatting and 
     )
   }
 
-  assert.match(llms, /144\s+.*SKDI/i, 'llms.txt must mention 144 SKDI 4A scope')
+  assert.match(llms, /144\s+(?:standalone primary-care )?clinical topics/i, 'llms.txt must mention 144 clinical topics')
   assert.ok(llms.includes('https://orcid.org/0009-0003-3788-1307'), 'llms.txt must cite ORCID')
   assert.ok(llms.includes('https://medium.com/@drferdiiskandar'), 'llms.txt must cite Medium')
   assert.ok(llms.includes('https://drferdiiskandar.substack.com'), 'llms.txt must cite Substack')
@@ -264,7 +264,7 @@ test('all 144 Sentrapedia diseases produce unique slugs and valid MedicalConditi
   const { DISEASES } = await import('../components/sentrapedia/diseases-data.ts')
   const seoMod = await import('../lib/seo.ts')
 
-  assert.equal(DISEASES.length, 144, 'Expected exactly 144 SKDI 4A diseases')
+  assert.equal(DISEASES.length, 144, 'Expected exactly 144 clinical topics')
 
   const seen = new Set()
   for (const disease of DISEASES) {
@@ -295,6 +295,18 @@ test('all 144 Sentrapedia diseases produce unique slugs and valid MedicalConditi
   assert.ok(Array.isArray(condition.signOrSymptom) && condition.signOrSymptom.length > 0)
   assert.equal(webPage.author['@id'], seoMod.FOUNDER_ID)
   assert.equal(webPage.publisher['@id'], seoMod.ORG_ID)
+  assert.equal(Object.hasOwn(webPage, 'lastReviewed'), false, 'Do not infer a clinical review date')
+  assert.equal(Object.hasOwn(webPage, 'dateModified'), false, 'Do not infer an editorial change date')
+
+  const withDates = seoMod.buildDiseaseJsonLd({
+    disease: sample,
+    slug: sampleSlug,
+    categoryName: sample.kategori,
+    lastReviewed: '2025-01-01',
+    dateModified: '2025-02-01',
+  })['@graph'].find((n) => n['@type'] === 'MedicalWebPage')
+  assert.equal(withDates.lastReviewed, '2025-01-01')
+  assert.equal(withDates.dateModified, '2025-02-01')
   assert.equal(breadcrumb.itemListElement.length, 3)
 })
 
@@ -338,4 +350,20 @@ test('analytics stack enforces Zero-PHI GA4 settings, strict ID validation, and 
   const indexNowCode = fs.readFileSync(indexNowPath, 'utf8')
   assert.match(indexNowCode, /status:\s*404/, 'IndexNow key route must return 404 when INDEXNOW_KEY is unset')
   assert.match(indexNowCode, /INDEXNOW_KEY/, 'IndexNow key route must read INDEXNOW_KEY from env')
+})
+
+test('Sentrapedia scope copy does not assign blanket FKTP competency', () => {
+  for (const file of [
+    'app/sentrapedia/page.tsx',
+    'app/sentrapedia/[slug]/page.tsx',
+    'app/sentrapedia/opengraph-image.tsx',
+    'components/sentrapedia/data.ts',
+    'components/sentra-agent-node-graph.tsx',
+    'lib/seo.ts',
+    'public/llms.txt',
+    'public/llms-full.txt',
+  ]) {
+    const code = fs.readFileSync(path.join(repoRoot, file), 'utf8')
+    assert.doesNotMatch(code, /SKDI[^\n]{0,32}\b4A\b|Tuntas di FKTP/i, file)
+  }
 })

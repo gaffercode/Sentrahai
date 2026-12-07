@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Sentrapedia — 144 Penyakit Layanan Primer (SKDI 4A) — Sentra Healthcare AI'
+export const alt = 'Sentrapedia — 144 Topik Klinis Layanan Primer — Sentra Healthcare AI'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -47,8 +47,8 @@ export default function OGImage() {
             lineHeight: 1.05,
           }}
         >
-          <span>144 Penyakit Layanan</span>
-          <span>Primer (SKDI 4A).</span>
+          <span>144 Topik Klinis</span>
+          <span>Layanan Primer.</span>
         </div>
         <div style={{ display: 'flex' }}>
           <span

@@ -117,8 +117,7 @@ export const stats = [
 ]
 
 export const nationalSources = [
-  'Permenkes No. 5/2014 - Standar Kompetensi Dokter Layanan Primer',
-  'SK Menkes 1186/2022 - Penyelenggaraan Pelayanan Kesehatan',
+  'PPK Dokter di FKTP - KMK 1186/2022 sebagaimana diubah dengan KMK 1936/2022',
   'PNPK Kemenkes 2020 - Pedoman Nasional Pelayanan Klinis',
 ]
 
@@ -147,17 +146,17 @@ export const methodologySteps = [
   {
     step: '01',
     title: 'Identifikasi Penyakit',
-    desc: 'Daftar 144 penyakit diambil dari Permenkes No. 5/2014 dan SK Menkes 1186/2022.',
+    desc: 'Kompendium memuat 144 topik klinis untuk layanan primer tanpa menetapkan tingkat kompetensi per kondisi.',
   },
   {
     step: '02',
     title: 'Pemetaan Referensi',
-    desc: 'Setiap penyakit dipetakan ke pedoman nasional dan internasional terkini.',
+    desc: 'Untuk tiap kondisi, cocokkan rujukan dengan pedoman nasional atau internasional yang relevan.',
   },
   {
     step: '03',
     title: 'Cross-Validation',
-    desc: 'Referensi nasional dan internasional dicek silang untuk konsistensi.',
+    desc: 'Periksa kesesuaian sumber dan catat cakupan serta tanggal telaah sebelum menyatakan review klinis.',
   },
   {
     step: '04',
