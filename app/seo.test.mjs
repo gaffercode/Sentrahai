@@ -97,6 +97,24 @@ test('public/llms.txt and public/llms-full.txt exist and satisfy formatting and 
   assert.ok(llms.includes('https://drferdiiskandar.substack.com'), 'llms.txt must cite Substack')
   assert.ok(llms.includes('drferdiiskandar@sentrahai.com'), 'llms.txt must include contact email')
 
+  // Enforce llmstxt.org v2 hygiene: every H2 section contains only markdown link list items
+  const sections = llms.split(/^## /m).slice(1)
+  assert.ok(sections.length >= 3, 'llms.txt should contain structured H2 link sections')
+  for (const section of sections) {
+    const bullets = section
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line.startsWith('- '))
+    assert.ok(bullets.length > 0, `H2 section in llms.txt must not be empty: ${section.slice(0, 40)}`)
+    for (const bullet of bullets) {
+      assert.match(
+        bullet,
+        /^- \[[^\]]+\]\((https?:\/\/|mailto:)[^)]+\)/,
+        `Every H2 bullet in llms.txt must be a valid [Name](url) link: ${bullet}`
+      )
+    }
+  }
+
   // Verify llms-full.txt covers all 12 FAQ items and key sections
   assert.match(llmsFull, /Q12\./, 'llms-full.txt must include all 12 FAQ entries')
   assert.ok(llmsFull.includes('Zero PHI in Logs'), 'llms-full.txt must document Zero PHI policy')
@@ -292,4 +310,32 @@ test('app/sentrapedia/[slug]/page.tsx exports SSG hooks and sitemap includes all
   const sitemapCode = fs.readFileSync(path.join(repoRoot, 'app', 'sitemap.ts'), 'utf8')
   assert.match(sitemapCode, /DISEASES\.map/, 'app/sitemap.ts must expand all DISEASES into sitemap entries')
   assert.match(sitemapCode, /\/sentrapedia\/\$\{getDiseaseSlug/, 'app/sitemap.ts must build /sentrapedia/<slug> URLs')
+})
+
+test('analytics stack enforces Zero-PHI GA4 settings, strict ID validation, and scoped OWASP CSP', () => {
+  const analyticsCode = fs.readFileSync(path.join(repoRoot, 'components', 'Analytics.tsx'), 'utf8')
+  assert.match(analyticsCode, /@vercel\/analytics\/next/, 'Must mount Vercel Web Analytics')
+  assert.match(analyticsCode, /allow_google_signals:\s*false/, 'GA4 must disable Google Signals for healthcare privacy')
+  assert.match(
+    analyticsCode,
+    /allow_ad_personalization_signals:\s*false/,
+    'GA4 must disable ad personalization'
+  )
+  assert.match(analyticsCode, /restricted_data_processing:\s*true/, 'GA4 must enable restricted data processing')
+  assert.match(analyticsCode, /anonymize_ip:\s*true/, 'GA4 must anonymize IPs')
+  assert.match(analyticsCode, /NEXT_PUBLIC_GA_MEASUREMENT_ID/, 'GA4 must read ID from env var')
+  assert.match(analyticsCode, /NEXT_PUBLIC_CLARITY_PROJECT_ID/, 'Clarity must read ID from env var')
+
+  const nextConfigCode = fs.readFileSync(path.join(repoRoot, 'next.config.mjs'), 'utf8')
+  assert.ok(nextConfigCode.includes('https://www.googletagmanager.com'), 'CSP must allow GTM/GA4 script origin')
+  assert.ok(nextConfigCode.includes('https://www.google-analytics.com'), 'CSP must allow GA4 collect origin')
+  assert.ok(nextConfigCode.includes('https://www.clarity.ms'), 'CSP must allow Clarity origin')
+  assert.ok(nextConfigCode.includes("value: 'DENY'"), 'OWASP X-Frame-Options DENY must remain intact')
+  assert.ok(nextConfigCode.includes("frame-ancestors 'none'"), 'CSP frame-ancestors none must remain intact')
+
+  const indexNowPath = path.join(repoRoot, 'app', 'indexnow-key.txt', 'route.ts')
+  assert.ok(fs.existsSync(indexNowPath), 'Expected app/indexnow-key.txt/route.ts to exist')
+  const indexNowCode = fs.readFileSync(indexNowPath, 'utf8')
+  assert.match(indexNowCode, /status:\s*404/, 'IndexNow key route must return 404 when INDEXNOW_KEY is unset')
+  assert.match(indexNowCode, /INDEXNOW_KEY/, 'IndexNow key route must read INDEXNOW_KEY from env')
 })

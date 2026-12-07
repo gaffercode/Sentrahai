@@ -4,38 +4,41 @@
 
 Sentra Healthcare AI functions strictly as a clinical decision support co-pilot, not a replacement for licensed medical judgment and not a registered medical device. Final diagnostic, therapeutic, and referral responsibility remains with licensed healthcare professionals ("Guided by Human Insight, Powered by Artificial Intelligence" / "The doctor decides, Sentra clarifies").
 
+Core clinical architecture: seven clinical protocols (NLP Anamnesis Synthesis, Bayesian Diagnostic Probabilities mapped to ICD-10, Clinical Trajectory Modeling, OCR Clinical Extraction, Pharmaceutical Guidance, Referral Automation, and Prognostic Modeling) alongside Sentrapedia's 144 standalone SKDI Competency Level 4A primary-care conditions across 14 organ specialty domains. Developed with RSIA Melinda DHAI and piloted at Puskesmas Balowerti Kota Kediri (45,030 validated patient case records; reported pilot figures of 97.2% emergency triage accuracy, 40% misdiagnosis reduction, and 3x faster clinical decision-making).
+
+Founder, CEO & Clinical Steward: dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM (licensed physician with 15+ years of clinical experience and 10+ years as hospital CEO, specializing in clinical governance and medical malpractice analysis). Contact: drferdiiskandar@sentrahai.com · Laboratorium Technology RSIA Melinda DHAI, Kediri, Jawa Timur, Indonesia.
+
 ## Core Pages
 
 - [Homepage](https://sentrahai.com/): Product overview, clinical simulation, 7 core clinical protocols, pilot validation summary, and FAQ.
 - [Our Story](https://sentrahai.com/story): Founding narrative by dr. Ferdi Iskandar, clinical team, and pilot validation sites (RSIA Melinda DHAI and Puskesmas Balowerti Kota Kediri).
 - [Asisten Medis](https://sentrahai.com/asisten-medis): Primary-care clinical assistant gateway for rapid triage, diagnostic support, and EMR workflow alignment.
-- [Sentrapedia](https://sentrahai.com/sentrapedia): Open primary-care clinical compendium covering 144 SKDI Competency Level 4A conditions across 14 organ specialty domains mapped to ICD-10, Permenkes No. 5/2014, and KMK No. HK.01.07/MENKES/1186/2022.
+- [Sentrapedia](https://sentrahai.com/sentrapedia): Open primary-care clinical compendium covering 144 SKDI Competency Level 4A conditions across 14 organ specialty domains mapped to ICD-10, Permenkes No. 5/2014, and KMK No. HK.01.07/MENKES/1186/2022, each with its own static condition page and MedicalCondition JSON-LD.
 - [Ekosistem Produk](https://sentrahai.com/ekosistem): Directory of Sentra modular clinical products (AADI, Audrey, Intelligence Dashboard, Sentra Assist, Telemedicine, Med-Cognitive, ReferraLink, MELLY, Melinda Dashboard, Melinda Shield, POGS, CDOS, TRIAGE, PREDICTION) and monorepo applications.
 - [SentraWiki](https://sentrahai.com/sentrawiki): Technical architecture documentation for Abyss Monorepo, Crown Jewel engines, AGENTS.md governance, Zero PHI posture, and regulatory alignment.
 - [Sentra Insights](https://sentrahai.com/insights): Original essays and clinical trajectory hypotheses authored by dr. Ferdi Iskandar.
 - [Privacy Policy](https://sentrahai.com/privacy): Data protection policy, Zero PHI in Logs commitment, and 10-year immutable audit trail governance.
 - [Terms of Service](https://sentrahai.com/terms): Usage scope for licensed healthcare providers and non-medical-device CDSS boundaries.
 
-## Clinical Engine and Sentrapedia Scope
+## Extended Reference and Discovery
 
-- Seven core clinical protocols: NLP Anamnesis Synthesis, Bayesian Diagnostic Probabilities (ICD-10 mapped), Clinical Trajectory Modeling, OCR Clinical Extraction, Pharmaceutical Guidance, Referral Automation, and Prognostic Modeling.
-- Sentrapedia covers 144 standalone primary-care conditions (SKDI 4A) across 14 organ specialty domains with ICD-10 codes, clinical definitions, symptoms, diagnostic criteria, first-line pharmacotherapy, and referral red flags. Each condition has its own static reference page at `https://sentrahai.com/sentrapedia/<slug>` with `MedicalCondition` JSON-LD (all 144 URLs are indexed in `https://sentrahai.com/sitemap.xml`).
-- Pilot validation context: developed with RSIA Melinda DHAI and piloted at Puskesmas Balowerti Kota Kediri (45,030 validated patient case records; reported pilot figures of 97.2% emergency triage accuracy, 40% misdiagnosis reduction, and 3x faster clinical decision-making).
+- [Full Knowledge Reference](https://sentrahai.com/llms-full.txt): Complete Markdown reference including all 14 Sentrapedia domains, 14 modular ecosystem products, and all 12 FAQ Q&As.
+- [XML Sitemap](https://sentrahai.com/sitemap.xml): Canonical XML index of all 152 public routes on sentrahai.com, including all 144 static Sentrapedia SKDI 4A condition pages.
+- [Sample Sentrapedia Condition Page](https://sentrahai.com/sentrapedia/common-cold-pilek-biasa): Example static clinical reference page (Common Cold, ICD-10 J00, SKDI 4A) with MedicalCondition JSON-LD.
 
-## Founder and Governance
+## Founder Profiles
 
-- Founder, CEO & Clinical Steward: dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM (licensed physician with 15+ years of clinical experience and 10+ years as hospital CEO, specializing in clinical governance and medical malpractice analysis).
 - [Founder Website](https://ferdiiskandar.com): Personal profile and publications of dr. Ferdi Iskandar.
 - [Founder LinkedIn](https://www.linkedin.com/in/dr-ferdi-iskandar-1b620a3b5): Professional profile of dr. Ferdi Iskandar.
 - [Founder ORCID](https://orcid.org/0009-0003-3788-1307): Verified academic researcher identifier for dr. Ferdi Iskandar.
 - [Founder Medium](https://medium.com/@drferdiiskandar): Clinical AI essays and diagnostic trajectory hypotheses.
 - [Founder Substack](https://drferdiiskandar.substack.com): Newsletter and long-form healthcare AI research notes.
-- Non-medical-device disclaimer: Sentra AI is a Clinical Decision Support System in active development and is not registered as an official medical device. All clinical outputs are informational decision support and must be verified by licensed clinicians.
 
-## Extended Reference and Contact
+## Optional
 
-- [Full Knowledge Reference](https://sentrahai.com/llms-full.txt): Complete Markdown reference including all 14 Sentrapedia domains, 14 modular ecosystem products, and all 12 FAQ Q&As.
-- [Sitemap](https://sentrahai.com/sitemap.xml): Canonical XML index of public routes on sentrahai.com.
-- Contact Email: drferdiiskandar@sentrahai.com
-- Location: Laboratorium Technology RSIA Melinda DHAI, Kediri, Jawa Timur, Indonesia.
-- Official Organization Profiles: https://linkedin.com/company/sentra-ai | https://github.com/sentraai | https://github.com/gaffercode/Sentrahai | https://x.com/sentraai | https://instagram.com/sentraai
+- [Sentra LinkedIn](https://linkedin.com/company/sentra-ai): Official organization profile for Sentra Healthcare AI.
+- [Sentra GitHub Organization](https://github.com/sentraai): Public organization profile for Sentra AI.
+- [Sentraverse Repository](https://github.com/gaffercode/Sentrahai): Source repository for sentrahai.com.
+- [Sentra X](https://x.com/sentraai): Official X profile for Sentra AI.
+- [Sentra Instagram](https://instagram.com/sentraai): Official Instagram profile for Sentra AI.
+- [Contact Email](mailto:drferdiiskandar@sentrahai.com): Direct institutional and clinical partnership inquiries.

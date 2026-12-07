@@ -34,7 +34,10 @@
     { "kind": "registry", "name": "npm registry", "locator": "https://registry.npmjs.org", "required": true },
     { "kind": "service", "name": "Gemini API for /api/medical-knowledge", "locator": "GEMINI_API_KEY", "required": false },
     { "kind": "service", "name": "Sentra dashboard origin proxied under /dashboard", "locator": "SENTRA_DASHBOARD_URL", "required": false },
-    { "kind": "service", "name": "Assistverse origin proxied under /asisten-medis", "locator": "SENTRA_ASSISTVERSE_URL", "required": false }
+    { "kind": "service", "name": "Assistverse origin proxied under /asisten-medis", "locator": "SENTRA_ASSISTVERSE_URL", "required": false },
+    { "kind": "service", "name": "Google Analytics 4 (Zero-PHI web analytics)", "locator": "NEXT_PUBLIC_GA_MEASUREMENT_ID", "required": false },
+    { "kind": "service", "name": "Microsoft Clarity (optional UX heatmaps)", "locator": "NEXT_PUBLIC_CLARITY_PROJECT_ID", "required": false },
+    { "kind": "service", "name": "IndexNow search indexing key endpoint", "locator": "INDEXNOW_KEY", "required": false }
   ],
   "mutableStatePaths": ["node_modules", ".next", "next-env.d.ts", "tsconfig.tsbuildinfo", "test-results", "playwright-report"]
 }
