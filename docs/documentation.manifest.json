@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0",
+  "standard": "SRDS-L2",
+  "scope": ".",
+  "profile": "full-product",
+  "categories": {
+    "identity": {
+      "state": "documented",
+      "document": "README.md",
+      "evidence": ["package.json", "app/page.tsx", "public/images/sentraverse-logo.png"],
+      "rationale": "Updated README.md under Sentra Design Contract v2.1 using live Next.js 16.3.6 routes, 16 landing sections, and real build/test results."
+    },
+    "agent_guidance": {
+      "state": "documented",
+      "document": "AGENTS.md",
+      "evidence": ["project.contract.json", "scripts/pnpm.mjs", ".gitignore"],
+      "rationale": "Updated AGENTS.md routing pointers, standalone pnpm commands, R1/R2/R3 escalation boundaries, and AI-folder .gitignore exclusion note."
+    },
+    "architecture": {
+      "state": "documented",
+      "document": "docs/architecture/ARCHITECTURE.md",
+      "evidence": ["app/layout.tsx", "app/page.tsx", "next.config.mjs", "lib/use-smooth-scroll.ts"],
+      "rationale": "Documented the 16-component landing composition, subpages, motion/scroll sync, OWASP headers, proxy rewrites, and static verification file caveat."
+    },
+    "engineering": {
+      "state": "documented",
+      "document": "docs/engineering/DEVELOPMENT.md",
+      "evidence": ["package.json", "pnpm-workspace.yaml", "playwright.config.ts", ".env.example"],
+      "rationale": "Documented Node 24 and pnpm 11.21.0 prerequisites, non-TTY CI=true reinstall recovery, real env variables vs .env.example drift, and dev scripts."
+    },
+    "security": {
+      "state": "documented",
+      "document": "docs/security/SECURITY.md",
+      "evidence": ["next.config.mjs", "lib/design-governance.ts", "app/api/sentra-assist/route.ts", "scripts/deploy-dry-run.mjs"],
+      "rationale": "Documented zero-PHI posture, OWASP CSP/HSTS headers, allowlisted pilot URL validation, /api/sentra-assist auth/rate-limit risks, and secret scanning."
+    },
+    "operations": {
+      "state": "documented",
+      "document": "docs/operations/RUNBOOK.md",
+      "evidence": ["project.contract.json", "scripts/pnpm.mjs", "next.config.mjs"],
+      "rationale": "Documented local production start/stop on 127.0.0.1:4340, upstream rewrite degradation behavior, pre-push hygiene, and incident escalation."
+    },
+    "governance": {
+      "state": "documented",
+      "document": "docs/governance/BOUNDARIES.md",
+      "evidence": ["project.contract.json", "docs/design-governance.md", "LICENSE", ".gitignore"],
+      "rationale": "Documented R0-R3 risk gates, Chief terminal authority, standalone contract boundaries, license conflict note, and .gitignore AI-folder exclusion."
+    },
+    "api_integrations": {
+      "state": "documented",
+      "document": "docs/integrations/INTEGRATIONS.md",
+      "evidence": ["app/api/medical-knowledge/route.ts", "app/api/sentra-assist/route.ts", "app/api/melinda/chat/route.ts", "app/api/melinda/ocr/route.ts", "next.config.mjs"],
+      "rationale": "Documented all 4 app/api/* route handlers, proxy rewrites for /asisten-medis and /dashboard, Gemini integration, and unimplemented /api/agent-query modal copy."
+    },
+    "data_persistence": {
+      "state": "documented",
+      "document": "docs/data/DATA.md",
+      "evidence": ["app/insights/data.ts", "components/sentrapedia/diseases-data.ts", "components/sentrasim/types.ts", "components/intro-motion-splash.tsx"],
+      "rationale": "Documented zero-database/zero-PHI posture, all typed TypeScript static data modules, synthetic demo datasets, and sessionStorage intro flag."
+    },
+    "deployment": {
+      "state": "documented",
+      "document": "docs/operations/DEPLOYMENT.md",
+      "evidence": [".github/workflows/ci.yml", ".github/workflows/security.yml", "scripts/deploy-dry-run.mjs", "next.config.mjs"],
+      "rationale": "Documented CI/security workflows, .next/BUILD_ID artifact contract, Vercel vs Railway configuration ambiguity, and unverified live hosting state."
+    },
+    "observability": {
+      "state": "documented",
+      "document": "docs/operations/OBSERVABILITY.md",
+      "evidence": ["app/layout.tsx", "app/api/melinda/ocr/route.ts", "playwright.config.ts", "package.json"],
+      "rationale": "Documented Vercel SpeedInsights, mock OCR console logging, Playwright retry traces, and explicit absence of /api/health, Sentry, or OpenTelemetry."
+    },
+    "architecture_decisions": {
+      "state": "documented",
+      "document": "docs/architecture/DECISIONS.md",
+      "evidence": ["docs/adr-001-nextjs-app-router.md", "pnpm-workspace.yaml", "next.config.mjs", "package.json"],
+      "rationale": "Recorded ADR-001 reference, code-evidenced technical trade-offs (webpack default, hoisted pnpm, 503 disable, neural split), and open unresolved drift."
+    },
+    "collaboration": {
+      "state": "documented",
+      "document": "CONTRIBUTING.md",
+      "evidence": ["package.json", ".github/PULL_REQUEST_TEMPLATE.md", "docs/design-governance.md"],
+      "rationale": "Updated contribution guide to Node 24, pnpm 11.21.0, verification gates, conventional commits, and mandatory Chief clinical claim sign-off."
+    },
+    "release_history": {
+      "state": "documented",
+      "document": "CHANGELOG.md",
+      "evidence": ["package.json", "app/insights/data.ts", "app/page.tsx"],
+      "rationale": "Reconciled broken archive links in CHANGELOG.md and recorded 2026-12-07 cleanup, .gitignore hardening, and SRDS-FULL v1.2 documentation pack."
+    },
+    "regulatory_safety": {
+      "state": "documented",
+      "document": "docs/security/REGULATORY_SAFETY.md",
+      "evidence": ["LICENSE", "app/terms/page.tsx", "components/sentrapedia/diseases-data.ts", "public/llms.txt"],
+      "rationale": "Documented non-medical-device boundary, licensed clinician terminal authority, synthetic demo disclosures, SKDI 4A references, and escalation path."
+    }
+  },
+  "deliverables": {
+    "product_identity": {
+      "state": "documented",
+      "document": "README.md",
+      "evidence": ["package.json", "app/page.tsx", "public/images/sentraverse-logo.png"],
+      "rationale": "Sentra v2.1 product-first README authored directly from inspected Next.js 16.3.6 routes, 16 landing components, and observed verification outputs."
+    },
+    "agent_instructions": {
+      "state": "documented",
+      "document": "AGENTS.md",
+      "evidence": ["project.contract.json", "scripts/pnpm.mjs", ".gitignore"],
+      "rationale": "Maintains capsule-local routing, executable contract commands, Next.js notice, and R1/R2/R3 boundaries with .agents excluded from public push."
+    },
+    "product_scope": {
+      "state": "documented",
+      "document": "docs/product/PRODUCT_SCOPE.md",
+      "evidence": ["app/page.tsx", "app/sentrapedia/page.tsx", "app/ekosistem/page.tsx", "app/sentrawiki/page.tsx"],
+      "rationale": "Defines public visitor/clinician/operator roles, all 8 App Router pages, 4 API routes, non-scope (no EHR/DB/neural journey), and known gaps."
+    },
+    "system_architecture": {
+      "state": "documented",
+      "document": "docs/architecture/ARCHITECTURE.md",
+      "evidence": ["app/layout.tsx", "app/page.tsx", "next.config.mjs", "components/ClinicalSuite.tsx"],
+      "rationale": "Maps App Router shell, 16 landing sections, GSAP ScrollTrigger sync, Tailwind v4 tokens, rewrite trust boundaries, and static file placement caveats."
+    },
+    "architecture_decisions": {
+      "state": "documented",
+      "document": "docs/architecture/DECISIONS.md",
+      "evidence": ["docs/adr-001-nextjs-app-router.md", "pnpm-workspace.yaml", "next.config.mjs", "app/api/medical-knowledge/route.ts"],
+      "rationale": "Inventories ADR-001 and code-evidenced architectural trade-offs plus 8 open discrepancies requiring Chief decision without fabricating history."
+    },
+    "developer_setup": {
+      "state": "documented",
+      "document": "docs/engineering/DEVELOPMENT.md",
+      "evidence": ["package.json", "scripts/pnpm.mjs", "playwright.config.ts", ".env.example"],
+      "rationale": "Specifies Node >=24 <25, pnpm 11.21.0, CI=true non-TTY install, exact env vars read in code vs .env.example drift, and authoring workflow."
+    },
+    "testing_strategy": {
+      "state": "documented",
+      "document": "docs/engineering/TESTING.md",
+      "evidence": ["package.json", "app/api/medical-knowledge/route.test.mjs", "e2e/smoke.spec.ts", ".github/workflows/ci.yml"],
+      "rationale": "Covers lint, typecheck, node:test, build, deploy:dry-run, Playwright smoke suite, CI mapping, and explicit untested areas."
+    },
+    "verification_evidence": {
+      "state": "documented",
+      "document": "docs/engineering/VERIFICATION.md",
+      "evidence": ["package.json", "scripts/deploy-dry-run.mjs", "app/insights/page.tsx"],
+      "rationale": "Records exact 2026-12-07 command exit codes, timings, ESLint warnings, NOT RUN checks (E2E, live host), and SRDS gate limitations."
+    },
+    "security_boundaries": {
+      "state": "documented",
+      "document": "docs/security/SECURITY.md",
+      "evidence": ["next.config.mjs", "lib/design-governance.ts", "app/api/sentra-assist/route.ts", ".github/workflows/security.yml"],
+      "rationale": "Details zero-PHI posture, 7 OWASP headers, CSP unsafe-inline/eval limitation, unauthenticated /api/sentra-assist risk, and vulnerability reporting."
+    },
+    "operations_runbook": {
+      "state": "documented",
+      "document": "docs/operations/RUNBOOK.md",
+      "evidence": ["project.contract.json", "next.config.mjs", "scripts/deploy-dry-run.mjs"],
+      "rationale": "Provides start/stop commands on 127.0.0.1:4340, upstream proxy degradation behavior, pre-push hygiene checklist, and incident rollback escalation."
+    },
+    "troubleshooting": {
+      "state": "documented",
+      "document": "docs/operations/TROUBLESHOOTING.md",
+      "evidence": ["scripts/deploy-dry-run.mjs", "app/layout.tsx", "app/sentrapedia/page.tsx", "next.config.mjs"],
+      "rationale": "Documents verified failure signatures including pnpm no-TTY purge abort, missing BUILD_ID, disabled 503 endpoint, and GSAP scroll reset."
+    },
+    "governance_boundaries": {
+      "state": "documented",
+      "document": "docs/governance/BOUNDARIES.md",
+      "evidence": ["project.contract.json", "AGENTS.md", "docs/design-governance.md", ".gitignore"],
+      "rationale": "Establishes R0-R3 risk tiers, protected files, Chief terminal authority, standalone contract vs directory ID note, and AI-folder .gitignore rules."
+    },
+    "api_integrations": {
+      "state": "documented",
+      "document": "docs/integrations/INTEGRATIONS.md",
+      "evidence": ["app/api/medical-knowledge/route.ts", "app/api/sentra-assist/route.ts", "app/api/melinda/chat/route.ts", "app/api/melinda/ocr/route.ts", "next.config.mjs"],
+      "rationale": "Applies because app/api/* contains 4 route handlers and next.config.mjs configures /asisten-medis and /dashboard proxy rewrites."
+    },
+    "data_model": {
+      "state": "documented",
+      "document": "docs/data/DATA.md",
+      "evidence": ["app/insights/data.ts", "components/sentrapedia/diseases-data.ts", "components/sentrasim/types.ts", "components/clinical-trajectory/data.ts"],
+      "rationale": "Applies because the site serves structured clinical/editorial TypeScript models (144 diseases, 5 essays, simulation types) and browser sessionStorage."
+    },
+    "deployment_release": {
+      "state": "documented",
+      "document": "docs/operations/DEPLOYMENT.md",
+      "evidence": [".github/workflows/ci.yml", ".github/workflows/security.yml", "next.config.mjs", "scripts/deploy-dry-run.mjs"],
+      "rationale": "Applies because CI/CD workflows, deploy:dry-run artifact validation, and reverse-proxy deployment configuration exist in repository."
+    },
+    "observability": {
+      "state": "documented",
+      "document": "docs/operations/OBSERVABILITY.md",
+      "evidence": ["app/layout.tsx", "app/api/melinda/ocr/route.ts", "playwright.config.ts", "package.json"],
+      "rationale": "Applies because @vercel/speed-insights, API console logging, and Playwright trace config exist alongside explicit telemetry gaps."
+    },
+    "regulatory_safety": {
+      "state": "documented",
+      "document": "docs/security/REGULATORY_SAFETY.md",
+      "evidence": ["LICENSE", "app/terms/page.tsx", "components/sentrapedia/diseases-data.ts", "public/llms.txt"],
+      "rationale": "Applies because Sentraverse presents healthcare CDSS workflows, SKDI 4A clinical guidance, and quantitative clinical claims requiring physician stewardship."
+    },
+    "collaboration": {
+      "state": "documented",
+      "document": "CONTRIBUTING.md",
+      "evidence": ["package.json", ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/bug_report.md"],
+      "rationale": "Applies because GitHub collaboration templates and clinical content review workflows are active in the repository."
+    },
+    "release_history": {
+      "state": "documented",
+      "document": "CHANGELOG.md",
+      "evidence": ["package.json", "app/insights/data.ts", "app/page.tsx"],
+      "rationale": "Applies because Keep a Changelog release history and dated reconciliation entries are actively maintained at repository root."
+    }
+  }
+}
