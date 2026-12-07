@@ -1,35 +1,41 @@
-# Sentra AI — Clinical Decision Support System
+# Sentra Healthcare AI (Sentraverse)
 
-Sentra AI is a production-grade Clinical Decision Support System (CDSS) powered by artificial intelligence, specifically designed for doctors and healthcare providers in frontline facilities across Indonesia (Puskesmas, clinics, and hospitals). Developed in collaboration with RSIA Melinda DHAI, Sentra reads fragmented patient records, models clinical pathways, and provides evidence-based diagnostic recommendations in real-time.
+> Sentra Healthcare AI (Sentra Healthcare Solutions) builds AI-powered Clinical Decision Support Systems (CDSS) for primary care facilities, clinics, and hospitals in Indonesia, developed in clinical collaboration with RSIA Melinda DHAI and piloted with Puskesmas Balowerti Kota Kediri.
 
----
+Sentra Healthcare AI functions strictly as a clinical decision support co-pilot, not a replacement for licensed medical judgment and not a registered medical device. Final diagnostic, therapeutic, and referral responsibility remains with licensed healthcare professionals ("Guided by Human Insight, Powered by Artificial Intelligence" / "The doctor decides, Sentra clarifies").
 
-## 🗝️ Core Clinical Protocols
+## Core Pages
 
-Sentra AI's clinical engine runs on 7 key protocols:
-1. **NLP Anamnesis Synthesis:** Summarizes free-text doctor notes and patient complaints into structured clinical data.
-2. **Bayesian Diagnostic Probabilities:** Calculates potential diagnoses mapped to ICD-10 codes using probabilistic clinical algorithms.
-3. **Clinical Trajectory Modeling:** Visualizes patient disease pathways to help intercept deviations or deterioration early.
-4. **OCR Clinical Extraction:** Digitizes physical lab reports, EKGs, and referral sheets.
-5. **Pharmaceutical Guidance:** Screens drug-drug interactions, contraindications, and dosage guidelines for safety.
-6. **Referral Automation:** Streamlines communication and protocols between primary care (Puskesmas) and referral hospitals.
-7. **Prognostic Modeling:** Forecasts patient risk scores and outcomes for chronic or critical conditions.
+- [Homepage](https://sentrahai.com/): Product overview, clinical simulation, 7 core clinical protocols, pilot validation summary, and FAQ.
+- [Our Story](https://sentrahai.com/story): Founding narrative by dr. Ferdi Iskandar, clinical team, and pilot validation sites (RSIA Melinda DHAI and Puskesmas Balowerti Kota Kediri).
+- [Asisten Medis](https://sentrahai.com/asisten-medis): Primary-care clinical assistant gateway for rapid triage, diagnostic support, and EMR workflow alignment.
+- [Sentrapedia](https://sentrahai.com/sentrapedia): Open primary-care clinical compendium covering 144 SKDI Competency Level 4A conditions across 14 organ specialty domains mapped to ICD-10, Permenkes No. 5/2014, and KMK No. HK.01.07/MENKES/1186/2022.
+- [Ekosistem Produk](https://sentrahai.com/ekosistem): Directory of Sentra modular clinical products (AADI, Audrey, Intelligence Dashboard, Sentra Assist, Telemedicine, Med-Cognitive, ReferraLink, MELLY, Melinda Dashboard, Melinda Shield, POGS, CDOS, TRIAGE, PREDICTION) and monorepo applications.
+- [SentraWiki](https://sentrahai.com/sentrawiki): Technical architecture documentation for Abyss Monorepo, Crown Jewel engines, AGENTS.md governance, Zero PHI posture, and regulatory alignment.
+- [Sentra Insights](https://sentrahai.com/insights): Original essays and clinical trajectory hypotheses authored by dr. Ferdi Iskandar.
+- [Privacy Policy](https://sentrahai.com/privacy): Data protection policy, Zero PHI in Logs commitment, and 10-year immutable audit trail governance.
+- [Terms of Service](https://sentrahai.com/terms): Usage scope for licensed healthcare providers and non-medical-device CDSS boundaries.
 
----
+## Clinical Engine and Sentrapedia Scope
 
-## 🔒 Security, Compliance & Governance
+- Seven core clinical protocols: NLP Anamnesis Synthesis, Bayesian Diagnostic Probabilities (ICD-10 mapped), Clinical Trajectory Modeling, OCR Clinical Extraction, Pharmaceutical Guidance, Referral Automation, and Prognostic Modeling.
+- Sentrapedia covers 144 standalone primary-care conditions (SKDI 4A) across 14 organ specialty domains with ICD-10 codes, clinical definitions, symptoms, diagnostic criteria, first-line pharmacotherapy, and referral red flags.
+- Pilot validation context: developed with RSIA Melinda DHAI and piloted at Puskesmas Balowerti Kota Kediri (45,030 validated patient case records; reported pilot figures of 97.2% emergency triage accuracy, 40% misdiagnosis reduction, and 3x faster clinical decision-making).
 
-- **Zero PHI in Logs:** Patient Health Information is strictly filtered and never stored in system logs or analytics.
-- **Immutable Audit Trail:** All clinical recommendations and doctor decisions are logged in an unalterable database with a 10-year retention policy for malpractice analysis.
-- **Stewardship:** Guided by the principal *“The doctor decides, Sentra clarifies.”* The system functions solely as a clinical co-pilot; final diagnostic and therapeutic responsibility remains with the licensed medical professional.
+## Founder and Governance
 
----
+- Founder, CEO & Clinical Steward: dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM (licensed physician with 15+ years of clinical experience and 10+ years as hospital CEO, specializing in clinical governance and medical malpractice analysis).
+- [Founder Website](https://ferdiiskandar.com): Personal profile and publications of dr. Ferdi Iskandar.
+- [Founder LinkedIn](https://www.linkedin.com/in/dr-ferdi-iskandar-1b620a3b5): Professional profile of dr. Ferdi Iskandar.
+- [Founder ORCID](https://orcid.org/0009-0003-3788-1307): Verified academic researcher identifier for dr. Ferdi Iskandar.
+- [Founder Medium](https://medium.com/@drferdiiskandar): Clinical AI essays and diagnostic trajectory hypotheses.
+- [Founder Substack](https://drferdiiskandar.substack.com): Newsletter and long-form healthcare AI research notes.
+- Non-medical-device disclaimer: Sentra AI is a Clinical Decision Support System in active development and is not registered as an official medical device. All clinical outputs are informational decision support and must be verified by licensed clinicians.
 
-## 🗺️ Key Navigation Map
+## Extended Reference and Contact
 
-- **Homepage:** `https://sentrahai.com/` — General product overview, dynamic simulations, and pilot results.
-- **Our Story:** `https://sentrahai.com/story` — Narrative on the founding by Dr. Ferdi Iskandar and how Sentra addresses maternal mortality in Indonesia.
-- **Ekosistem Modul:** `https://sentrahai.com/ekosistem` — Detailed directory of the modular product grid.
-- **Sentrapedia:** `https://sentrahai.com/sentrapedia` — Medical dictionary and reference guide mapped to ICD-10.
-- **SentraWiki:** `https://sentrahai.com/sentrawiki` — Technical specifications, data schemas, compliance metrics, and CLI developer guides.
-- **Insights:** `https://sentrahai.com/insights` — Scientific papers, hypotheses, and clinical trajectory research by Dr. Ferdi Iskandar.
+- [Full Knowledge Reference](https://sentrahai.com/llms-full.txt): Complete Markdown reference including all 14 Sentrapedia domains, 14 modular ecosystem products, and all 12 FAQ Q&As.
+- [Sitemap](https://sentrahai.com/sitemap.xml): Canonical XML index of public routes on sentrahai.com.
+- Contact Email: drferdiiskandar@sentrahai.com
+- Location: Laboratorium Technology RSIA Melinda DHAI, Kediri, Jawa Timur, Indonesia.
+- Official Organization Profiles: https://linkedin.com/company/sentra-ai | https://github.com/sentraai | https://github.com/gaffercode/Sentrahai | https://x.com/sentraai | https://instagram.com/sentraai

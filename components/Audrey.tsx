@@ -365,9 +365,9 @@ function FeatureTypingList() {
               >
                 {feature.id}
               </span>
-              <h4 className="text-sm font-bold tracking-tight text-foreground font-jakarta md:text-base">
+              <h3 className="text-sm font-bold tracking-tight text-foreground font-jakarta md:text-base">
                 {feature.title}
-              </h4>
+              </h3>
             </div>
             <p className="pl-6 text-xs leading-relaxed text-muted/60 font-jakarta">
               {feature.desc}

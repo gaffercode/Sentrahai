@@ -575,7 +575,7 @@ export default function SentrapediaPage() {
                 </div>
                 <h3 className="font-jakarta text-base font-bold text-white mb-1.5">ChatGPT (GPT-4o / o3-mini)</h3>
                 <p className="text-xs text-muted/80 leading-relaxed">
-                  Koneksi Custom GPTs atau API Assistants via endpoint `/api/agent-query` untuk triase cepat keluhan pasien dan panduan obat lini pertama.
+                  Koneksi Custom GPTs atau API Assistants via spesifikasi endpoint `/api/agent-query` (Preview / Roadmap) untuk triase cepat keluhan pasien dan panduan obat lini pertama.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-muted/15 font-mono text-[10px] text-muted/60">
@@ -606,7 +606,7 @@ export default function SentrapediaPage() {
             <div className="flex items-center gap-3">
               <Code2 className="w-5 h-5 text-accent shrink-0" />
               <div className="text-xs text-foreground/90">
-                <strong>Ingin menghubungkan AI Anda dengan Sentrapedia?</strong> Gunakan REST API gratis kami di <code className="text-accent font-mono">/api/agent-query</code> atau pasang endpoint OpenAPI langsung ke Custom GPT / Claude Toolset.
+                <strong>Ingin menghubungkan AI Anda dengan Sentrapedia?</strong> Pelajari spesifikasi REST API di <code className="text-accent font-mono">/api/agent-query</code> <span className="text-muted">(Preview / Roadmap)</span> atau integrasi OpenAPI untuk Custom GPT / Claude Toolset.
               </div>
             </div>
             <button
@@ -750,16 +750,16 @@ export default function SentrapediaPage() {
           <div className="relative bg-[#1c1b1a] border border-muted/25 max-w-2xl w-full p-6 sm:p-8 shadow-2xl z-10 overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-muted/20 mb-6">
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-serif text-xl font-bold text-white">
                     Sentrapedia Open Clinical API
                   </h3>
                   <span className="text-[10px] font-mono px-2 py-0.5 bg-accent text-white font-bold">
-                    EDGE RUNTIME
+                    PREVIEW / ROADMAP
                   </span>
                 </div>
                 <p className="text-xs font-mono text-muted/70 mt-0.5">
-                  Antarmuka Pemrograman Aplikasi (API) Terbuka untuk Integrasi AI Agent & RME
+                  Spesifikasi Antarmuka Pemrograman Aplikasi (API) Terbuka (Preview / Roadmap) untuk Integrasi AI Agent &amp; RME
                 </p>
               </div>
               <button
@@ -791,12 +791,15 @@ export default function SentrapediaPage() {
             {/* POST /api/agent-query */}
             <div className="border border-muted/20 p-4 bg-[#111110] mb-4">
               <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2 py-0.5 bg-accent text-white font-mono text-[11px] font-bold">
                     POST
                   </span>
                   <span className="font-mono text-xs sm:text-sm font-bold text-white">
                     /api/agent-query
+                  </span>
+                  <span className="px-1.5 py-0.5 border border-accent/40 bg-accent/10 text-accent font-mono text-[10px] uppercase tracking-wider">
+                    Preview / Roadmap
                   </span>
                 </div>
                 <button

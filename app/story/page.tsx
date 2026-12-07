@@ -362,30 +362,12 @@ const VALUES = [
    PAGE
 ═══════════════════════════════════════════════════════════════ */
 export default function StoryPage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': 'https://sentrahai.com/#founder',
-    name: 'Dr. Ferdi Iskandar',
-    jobTitle: 'Founder, CEO & Clinical Steward',
-    description:
-      'Dokter berlisensi dengan 15+ tahun pengalaman klinis. CEO rumah sakit swasta selama 10+ tahun.',
-    sameAs: ['https://linkedin.com/company/sentra-ai'],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Sentra Healthcare Solutions',
-    },
-  }
-
   return (
-    <main className="min-h-screen bg-background text-foreground font-sans overflow-x-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
+    <div className="min-h-screen bg-background text-foreground font-sans overflow-x-hidden">
       {/* ─── NAV (global — konsisten tinggi & isi lintas halaman) ── */}
       <Navbar />
+
+      <main>
 
       {/* ─── HERO ──────────────────────────────────────────── */}
       <section className="pt-[60px] py-32 flex items-center relative overflow-hidden border-b border-muted/20">
@@ -1366,6 +1348,7 @@ export default function StoryPage() {
                       <Link
                         href={site.website}
                         target="_blank"
+                        rel="noopener noreferrer"
                         className="text-sm text-muted hover:text-accent transition-colors"
                       >
                         {site.websiteLabel}
@@ -1564,6 +1547,7 @@ export default function StoryPage() {
             <Link
               href="https://wa.me/6289526712861?text=Halo%20Sentra%20Healthcare%20AI"
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-4 bg-accent px-10 py-5 rounded-full hover:shadow-[var(--sentra-shadow-accent)] hover:-translate-y-1 transition-all"
             >
               <div className="w-10 h-10 rounded-full border border-background/20 flex items-center justify-center text-background">
@@ -1577,8 +1561,10 @@ export default function StoryPage() {
         </div>
       </section>
 
+      </main>
+
       {/* ─── FOOTER (branded, konsisten dengan situs) ──────── */}
       <Footer />
-    </main>
+    </div>
   )
 }

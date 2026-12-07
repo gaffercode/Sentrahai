@@ -400,9 +400,9 @@ export default function SentraWikiPage() {
 
                 {/* Poem block */}
                 <div className="my-6 rounded-r-md border border-l-[3px] border-muted/20 border-l-accent bg-foreground/[0.03] px-6 py-6 md:columns-2 md:gap-8">
-                  <h4 className="mb-4 text-center text-sm font-bold text-foreground md:[column-span:all]">
+                  <h3 className="mb-4 text-center text-sm font-bold text-foreground md:[column-span:all]">
                     The Crown Jewels of Sentra
-                  </h4>
+                  </h3>
                   {CROWN_JEWEL_POEM.map((stanza, i) => (
                     <p
                       key={i}
@@ -656,7 +656,7 @@ export default function SentraWikiPage() {
                       key={card.title}
                       className="rounded-md border border-muted/20 bg-foreground/[0.02] p-5 transition-colors hover:border-accent/40"
                     >
-                      <h4 className="mb-3 text-sm font-bold text-foreground">{card.title}</h4>
+                      <h3 className="mb-3 text-sm font-bold text-foreground">{card.title}</h3>
                       <ul className="space-y-1.5 text-sm">
                         {card.items.map((item) => (
                           <li key={item.label} className="text-muted">

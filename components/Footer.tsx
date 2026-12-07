@@ -189,7 +189,12 @@ export default function Footer() {
         {/* ═══ Bottom row ═══ */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 pt-6 pb-6 text-[14px] font-semibold">
           <div className="flex flex-wrap items-center gap-x-2">
-            <Link href="https://melinda.co.id/" target="_blank" className="hover:underline">
+            <Link
+              href="https://melinda.co.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
               Part of RSIA Melinda DHAI
             </Link>
             <span aria-hidden="true">·</span>

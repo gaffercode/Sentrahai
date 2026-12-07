@@ -56,15 +56,15 @@ function TypingSubtitle() {
   return (
     <p
       ref={ref}
-      aria-label={SUBTITLE}
       className={cn(
         typeGovernance.editorialBody,
         'mt-3 min-h-[1.4em] text-xl md:text-2xl text-foreground/80'
       )}
     >
-      <span aria-hidden>{SUBTITLE.slice(0, count)}</span>
+      <span className="sr-only">{SUBTITLE}</span>
+      <span aria-hidden="true">{SUBTITLE.slice(0, count)}</span>
       <span
-        aria-hidden
+        aria-hidden="true"
         className="inline-block w-[2px] h-[0.85em] ml-1 align-[-0.08em] bg-accent/70 animate-pulse"
       />
     </p>
@@ -193,28 +193,18 @@ export default function Ecosystem() {
               // 600px = 6 kolom + gutter pada grid 1440 — snap seragam di md & lg.
               'group relative w-full md:w-[600px] shrink-0 rounded-2xl border border-muted/20 bg-background overflow-hidden transition-colors hover:border-accent/40'
 
-            const cardBody = (
-              <>
+            return (
+              <article key={product.id} className={cardClassName}>
                 {/* Logo GitHub — pojok kanan atas, besar */}
-                <span
-                  role="link"
-                  aria-label="GitHub"
-                  tabIndex={0}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    e.preventDefault()
-                    window.open('https://github.com/sentraai', '_blank', 'noopener,noreferrer')
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key !== 'Enter' && e.key !== ' ') return
-                    e.stopPropagation()
-                    e.preventDefault()
-                    window.open('https://github.com/sentraai', '_blank', 'noopener,noreferrer')
-                  }}
-                  className="absolute top-20 right-6 z-10 cursor-pointer text-muted/50 transition-colors hover:text-muted"
+                <a
+                  href="https://github.com/sentraai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Repositori GitHub Sentra untuk ${product.name}`}
+                  className="absolute top-20 right-6 z-20 text-muted/50 transition-colors hover:text-muted"
                 >
-                  <Github size={40} strokeWidth={1.5} />
-                </span>
+                  <Github size={40} strokeWidth={1.5} aria-hidden="true" />
+                </a>
 
                 {/* Header — mac window chrome */}
                 <div className="flex items-center gap-3 px-5 py-3.5 border-b border-muted/20">
@@ -250,24 +240,23 @@ export default function Ecosystem() {
                       {product.description}
                     </p>
                   </div>
-                  <span
-                    role="link"
-                    tabIndex={0}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      e.preventDefault()
-                      window.open('https://github.com/sentraai', '_blank', 'noopener,noreferrer')
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key !== 'Enter' && e.key !== ' ') return
-                      e.stopPropagation()
-                      e.preventDefault()
-                      window.open('https://github.com/sentraai', '_blank', 'noopener,noreferrer')
-                    }}
-                    className="inline-flex w-fit cursor-pointer items-center text-xs font-bold uppercase tracking-widest text-muted/60 transition-colors hover:text-muted font-jakarta"
-                  >
-                    Klik di sini
-                  </span>
+                  {product.href ? (
+                    <Link
+                      href={product.href}
+                      className="inline-flex w-fit items-center text-xs font-bold uppercase tracking-widest text-muted/60 transition-colors hover:text-muted font-jakarta after:absolute after:inset-0 after:z-10"
+                    >
+                      Jelajahi {product.name}
+                    </Link>
+                  ) : (
+                    <a
+                      href="https://github.com/sentraai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center text-xs font-bold uppercase tracking-widest text-muted/60 transition-colors hover:text-muted font-jakarta"
+                    >
+                      Repositori GitHub Sentra
+                    </a>
+                  )}
                 </div>
 
                 {/* Corner ticks */}
@@ -277,20 +266,6 @@ export default function Ecosystem() {
                   <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-muted/30 rounded-bl" />
                   <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-muted/30 rounded-br" />
                 </div>
-              </>
-            )
-
-            if (product.href) {
-              return (
-                <Link key={product.id} href={product.href} className={cardClassName}>
-                  {cardBody}
-                </Link>
-              )
-            }
-
-            return (
-              <article key={product.id} className={cardClassName}>
-                {cardBody}
               </article>
             )
           })}

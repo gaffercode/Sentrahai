@@ -1,0 +1,185 @@
+# Sentra Healthcare AI (Sentraverse) — Complete Knowledge Reference
+
+> Comprehensive public Markdown reference for Sentra Healthcare AI (Sentra Healthcare Solutions, https://sentrahai.com), an AI-powered Clinical Decision Support System (CDSS) built for Indonesian frontline healthcare facilities (Puskesmas, primary clinics, and hospitals).
+
+---
+
+## 1. Mission, Stewardship, and Clinical Validation
+
+Sentra Healthcare AI transforms fragmented patient records into real-time diagnostic clarity for clinicians in Indonesia. Built by Indonesian physicians for Indonesian primary and hospital care, Sentra operates under one non-negotiable clinical principle:
+
+- **Guided by Human Insight, Powered by Artificial Intelligence** ("The doctor decides, Sentra clarifies").
+- **Clinical Stewardship:** Sentra AI functions strictly as a Clinical Decision Support System (CDSS) co-pilot. It is not a replacement for professional medical judgment and is not registered as an official medical device. All final diagnostic, therapeutic, and referral decisions remain the full responsibility of licensed medical professionals.
+
+### Pilot Validation Sites
+
+1. **RSIA Melinda DHAI (Kediri, Jawa Timur):** Primary clinical laboratory and Mother & Child Hospital partner for clinical validation, pilot deployment, and maternal healthcare module development. Website: https://melinda.co.id/
+2. **Puskesmas Balowerti Kota Kediri:** Active primary-care deployment site and source of 45,030 validated real patient case records powering the AADI V4.3 engine (159 disease entities, 1,930 ICD-10 entries). Services include KIA, USG, IGD, PONED, VCT HIV, and JIWA. Website: https://puskesmasbalowerti.com/
+
+### Reported Pilot Validation Figures
+
+- 97.2% emergency triage accuracy
+- 40% reduction in misdiagnosis rate
+- 3x faster clinical decision-making compared to conventional workflows
+
+---
+
+## 2. Seven Core Clinical Protocols
+
+Sentra AI's clinical decision engine executes seven structured protocols:
+
+1. **NLP Anamnesis Synthesis:** Structures free-text clinician notes and patient complaints into standardized clinical entities.
+2. **Bayesian Diagnostic Probabilities:** Computes probabilistic differential diagnoses mapped to ICD-10 classifications.
+3. **Clinical Trajectory Modeling:** Tracks patient clinical trajectories in real time to flag deviations or deterioration early.
+4. **OCR Clinical Extraction:** Digitizes physical laboratory reports, ECGs, and referral documents into structured inputs.
+5. **Pharmaceutical Guidance:** Checks drug-drug interactions, contraindications, and first-line dosing guidelines for prescribing safety.
+6. **Referral Automation:** Coordinates referral workflows and clinical documentation between primary care (Puskesmas/FKTP) and referral hospitals.
+7. **Prognostic Modeling:** Estimates patient risk scores and clinical outlook for chronic and critical conditions.
+
+---
+
+## 3. Sentrapedia — 144 SKDI 4A Conditions Across 14 Organ Domains
+
+Sentrapedia (https://sentrahai.com/sentrapedia) is an open Indonesian primary-care clinical knowledge compendium curated by dr. Ferdi Iskandar. It aligns with Standar Kompetensi Dokter Indonesia (SKDI Competency Level 4A), Permenkes No. 5/2014, KMK No. HK.01.07/MENKES/1186/2022, and PNPK Kemenkes guidelines. Each of the 144 conditions provides ICD-10 codes, clinical definition, symptoms, diagnostic criteria, first-line pharmacotherapy, and referral red flags.
+
+### The 14 Organ Specialty Domains
+
+1. **ISPA (Infeksi Saluran Pernapasan Akut)** (`J00-J22, J32`): Common cold, faringitis, sinusitis, otitis media, bronchitis, pneumonia, dan influenza.
+2. **Penyakit Sistem Pencernaan** (`K00-K93`): Dispepsia, gastritis, GERD, diare akut, tifoid, helmintiasis, konstipasi, hemorrhoid, dan hepatitis.
+3. **Penyakit Kulit dan Jaringan Subkutan** (`B00-B99, L00-L99`): Dermatitis, tinea, impetigo, selulitis, furunkel, herpes, zoster, scabies.
+4. **PTM - Kardiovaskular & Hematologi** (`I00-I99, D50-D89`): Hipertensi, penyakit jantung koroner, gagal jantung, stroke, demam rematik, aritmia, varises, DVT, anemia.
+5. **PTM - Metabolik & Endokrin** (`E00-E90`): Diabetes melitus tipe 2, dislipidemia, obesitas, hipotiroidisme, hipertiroidisme, gout, osteoporosis.
+6. **Penyakit Tropis & Infeksi Menular** (`A00-A99`): Malaria, demam berdarah dengue, tifoid, leptospirosis, filariasis, kecacingan, campak, tetanus, rabies.
+7. **Gangguan Neurologis** (`G00-G99`): Sakit kepala migrain, vertigo, epilepsi, neuropati perifer, stroke, demensia, Parkinson.
+8. **Gangguan Jiwa & Perilaku** (`F00-F99`): Gangguan cemas, depresi, insomnia, PTSD, skizofrenia, bipolar, ADHD.
+9. **Gangguan THT & Mata** (`H00-H95`): Konjungtivitis, katarak, glaukoma, kelainan refraksi, otitis media kronik, sinusitis kronik.
+10. **Gangguan Muskuloskeletal** (`M00-M99`): Osteoarthritis, rheumatoid arthritis, low back pain, myalgia, gout, fraktur.
+11. **Ginjal & Saluran Kemih** (`N00-N99`): ISK, batu ginjal, CKD, BPH, gagal ginjal akut, sindrom nefrotik.
+12. **Gizi & Tumbuh Kembang Anak** (`E40-E46`): Stunting, wasting, marasmus, kwashiorkor, anemia gizi besi.
+13. **Kesehatan Reproduksi & IMS** (`N70-N98, A50-A64`): Vaginitis, gonore, sifilis, preeklamsia, anemia kehamilan, hiperemesis gravidarum.
+14. **Kesehatan Anak** (`P00-P96, Q00-Q99`): ISPA anak, diare akut anak, campak, cacar air, penyakit kuning neonatorum, sindrom Kawasaki.
+
+---
+
+## 4. Modular Product Ecosystem
+
+Published at https://sentrahai.com/ekosistem, every Sentra module operates independently and can be enabled progressively for primary clinics or referral hospitals:
+
+1. **AADI** (Autonomous Artificial Diagnostic Intelligence — Sedang Diuji): Multi-layer diagnostic reasoning engine trained over 45,030 validated medical records using Iskandar Engine V4.3 with 159 disease entities, 1,930 ICD-10 mappings, 8-rule safety gate system, and drug interaction screening.
+2. **Audrey** (Voice-First Clinical Intelligence — Sedang Diuji): Real-time native-audio clinical voice assistant (24kHz codec, local-first pipeline) grounded against internal medical references with decoupled voice and reasoning stacks.
+3. **Intelligence Dashboard** (Unified Clinical Operations Platform — Sedang Diuji): Command center orchestrating EMR auto-fill (Playwright RPA), ICD-X multi-version unification (2010/2016/2019), LB1 reporting automation, SenCall medical calculators, WebRTC telemedicine, ACARS communication, and KPI monitoring via Socket.IO.
+4. **Sentra Assist** (Clinical Workflow Automation — Sedang Diuji): Chrome Extension (Manifest V3) bridging Intelligence Dashboard and national EMR systems for structured transfer of anamnesis, diagnosis, and prescriptions.
+5. **Telemedicine** (Remote Clinical Consultation — Sedang Diuji): Encrypted WebRTC peer-to-peer consultation infrastructure with HD 720p adaptive streaming, virtual waiting room, e-prescription modal, lab file transfer, and post-session SOAP note generation.
+6. **Med-Cognitive** (Neural Memory Architecture for Clinical AI — Sudah Dibangun): Persistent cognitive layer providing long-term semantic memory retrieval across sessions for clinical agents.
+7. **ReferraLink** (Awareness-Intelligence Protocol — Sedang Diuji): Reasoning engine tracking BPJS and private insurance regulatory updates with claim optimization and Verifier Insights.
+8. **MELLY** (Hyper-Personalized Augmented Virtual Agent — Sedang Dibangun): Local-first patient liaison agent supporting maternal and pediatric care continuity (preconception through age 18) with periodic medical syntheses for EMR integration.
+9. **Melinda Dashboard** (Zero-Friction Interoperability Platform — Sedang Dibangun): Unified cross-department operational application for RSIA Melinda integrated with RME workflows.
+10. **Melinda Shield** (Cognitive Cybersecurity Infrastructure — Sedang Dibangun): Five-layer healthcare cybersecurity architecture covering encryption, geofenced access, sub-second containment, threat resolution, and compliance monitoring.
+11. **POGS** (Pregnancy Observation Global System — Akan Dibangun): Real-time maternal-fetal pregnancy observation and risk escalation module.
+12. **CDOS** (Clinical Decision Orchestration System — Akan Dibangun): Multi-layer clinical guideline orchestration across diagnostic pathways.
+13. **TRIAGE** (Algorithmic Emergency Severity Scoring — Akan Dibangun): Algorithmic emergency priority scoring from vital parameters and chief complaints.
+14. **PREDICTION** (Predictive Clinical Trajectory Engine — Akan Dibangun): Machine-learning trajectory modeling to forecast deterioration, readmission, and complications.
+
+### Monorepo Application Domains
+
+- **Healthcare:** Sentraverse, Med-Assist, Medboard, ReferraLink, Healthsphere.
+- **Academic:** Academic Solutions.
+- **Community:** Memory, Lunar Vault.
+- **Corporate:** Ferdi Iskandar, Abby.
+
+---
+
+## 5. Technical Architecture & Security Governance
+
+Documented at https://sentrahai.com/sentrawiki, the Abyss Monorepo enforces AI-native governance and strict safety boundaries:
+
+- **Crown Jewel Engines (`@sentra/*`):** Nada (clinical reasoning pattern recognition), Pustaka (medical knowledge store), Sandi (interoperability and compliance), Bentara (access and security), and Cermin (vector embedding and semantic similarity).
+- **Zero PHI in Logs:** Patient Health Information is never logged in system logs, error reports, or analytics. The public marketing site persists zero PHI.
+- **Immutable Audit Trail:** Clinical interactions and clinician decisions are preserved in an immutable audit trail with a 10-year retention policy.
+- **Web Security Posture:** HTTPS with HSTS preload, strict Content Security Policy, XSS and clickjacking protections, and local-first architecture options for low-connectivity healthcare facilities.
+- **Human Accountability:** Automated clinical actions without clinician review and confirmation are prohibited by architecture.
+
+---
+
+## 6. Frequently Asked Questions (All 12 Q&As)
+
+### Q1. Apa itu Sentra AI dan bagaimana cara kerjanya?
+Sentra AI adalah platform Clinical Decision Support berbasis kecerdasan buatan yang membantu dokter dan tenaga kesehatan membuat keputusan klinis lebih cepat dan akurat. Sistem ini memproses data pasien secara real-time menggunakan 7 protokol klinis — mulai dari sintesis NLP anamnesis, algoritma Bayesian untuk probabilitas diagnosis, hingga pemodelan prognosis — dan menyajikan rekomendasi berbasis bukti dalam hitungan detik.
+
+### Q2. Apakah Sentra AI menggantikan peran dokter?
+Tidak. Sentra AI adalah alat bantu keputusan klinis (co-pilot), bukan pengganti dokter. Tanggung jawab akhir atas setiap keputusan medis tetap berada sepenuhnya pada tenaga medis yang berwenang. Sistem ini dirancang untuk mengurangi beban kognitif dokter, bukan mengambil alih penilaian klinis mereka.
+
+### Q3. Siapa yang bisa menggunakan Sentra AI?
+Sentra AI ditujukan untuk dokter, perawat, bidan, dan tenaga kesehatan berlisensi yang bekerja di fasilitas kesehatan — mulai dari Puskesmas, klinik pratama, hingga rumah sakit. Platform ini dirancang untuk lingkungan klinis Indonesia dengan antarmuka dalam Bahasa Indonesia dan pemahaman konteks medis lokal.
+
+### Q4. Bagaimana Sentra AI melindungi data pasien?
+Sentra menerapkan kebijakan Zero PHI in Logs — data pasien tidak pernah muncul dalam log sistem atau analytics. Setiap interaksi klinis dilindungi oleh audit trail immutable dengan retensi 10 tahun. Infrastruktur kami menggunakan enkripsi HTTPS dengan HSTS preload, Content Security Policy ketat, dan edge server di Asia Tenggara.
+
+### Q5. Berapa akurasi sistem Sentra AI?
+Berdasarkan validasi di pilot sites kami (RSIA Melinda DHAI dan Puskesmas Balowerti, Kediri), Sentra mencapai 97,2% akurasi triase emergensi, 40% penurunan tingkat misdiagnosis, dan mempercepat pengambilan keputusan klinis hingga 3x lebih cepat dibanding workflow konvensional.
+
+### Q6. Apakah Sentra AI dapat diintegrasikan dengan sistem EMR yang sudah ada?
+Ya. Sentra dirancang modular dan dapat diintegrasikan dengan sistem EMR yang sudah ada di fasilitas kesehatan Anda. Sistem juga dapat berjalan secara standalone untuk fasilitas yang belum memiliki EMR. Tim kami akan memandu proses integrasi sesuai infrastruktur yang ada.
+
+### Q7. Bagaimana proses implementasi Sentra AI di fasilitas kami?
+Implementasi dimulai dengan asesmen infrastruktur dan alur kerja klinis fasilitas, dilanjutkan konfigurasi modul sesuai kebutuhan, pelatihan tenaga medis, dan pendampingan langsung selama masa transisi awal hingga tim terbiasa dengan sistem.
+
+### Q8. Apakah Sentra AI memerlukan koneksi internet yang stabil?
+Tidak selalu. Sebagian modul Sentra dirancang lokal-first sehingga tetap dapat berjalan meski koneksi internet terputus, dan akan menyinkronkan data begitu koneksi kembali tersedia — penting untuk fasilitas dengan infrastruktur jaringan terbatas.
+
+### Q9. Siapa pemilik data pasien yang diproses Sentra AI?
+Fasilitas kesehatan Anda tetap menjadi pemilik penuh atas seluruh data pasien. Sentra hanya memproses data untuk mendukung keputusan klinis dan tidak membagikan atau menjual data tersebut kepada pihak ketiga mana pun.
+
+### Q10. Bagaimana dukungan teknis setelah implementasi?
+Tim dukungan kami tersedia untuk menangani kendala teknis, memantau performa sistem secara berkelanjutan, dan merilis pembaruan berkala berdasarkan masukan langsung dari tenaga medis di lapangan.
+
+### Q11. Berapa lama waktu yang dibutuhkan untuk implementasi penuh?
+Bergantung pada skala fasilitas dan kompleksitas integrasi dengan sistem yang sudah ada, namun sebagian besar fasilitas pilot kami mulai menggunakan modul inti dalam hitungan minggu, dengan penyesuaian lanjutan berjalan secara bertahap.
+
+### Q12. Apakah Sentra AI mengikuti regulasi kesehatan digital yang berlaku?
+Ya. Sentra dikembangkan mengikuti prinsip kepatuhan dan tata kelola data kesehatan yang relevan, dan terus disesuaikan seiring perkembangan regulasi kesehatan digital di Indonesia.
+
+---
+
+## 7. Founder & Leadership
+
+- **dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM** — Founder, CEO & Clinical Steward.
+  Licensed physician with 15+ years of clinical experience, 10+ years as private hospital CEO, and multidisciplinary training in Medicine and Civil Law (70+ medical-legal case analyses, 130+ international journal engagements). Building Sentra Healthcare AI since March 2025.
+- Verified personal profiles:
+  - Website: https://ferdiiskandar.com
+  - LinkedIn: https://www.linkedin.com/in/dr-ferdi-iskandar-1b620a3b5
+  - ORCID: https://orcid.org/0009-0003-3788-1307
+  - Medium: https://medium.com/@drferdiiskandar
+  - Substack: https://drferdiiskandar.substack.com
+
+### Clinical Advisors & Engineering Leadership
+
+- **dr. Dibya Arfianda, Sp.OG** — Clinical Advisor, Maternal & Fetal Medicine (Indonesia)
+- **dr. Boyong Baskoro, Sp.OG** — Clinical Advisor, Obstetrics & Gynecology (Indonesia)
+- **Nathanael Kevin Susanto, BIT, M.Tech** — Software Engineer, Visa Worldwide (Singapore)
+
+---
+
+## 8. Complete Site Navigation & Contact
+
+- Homepage: https://sentrahai.com/
+- Our Story: https://sentrahai.com/story
+- Asisten Medis: https://sentrahai.com/asisten-medis
+- Sentrapedia: https://sentrahai.com/sentrapedia
+- Ekosistem: https://sentrahai.com/ekosistem
+- SentraWiki: https://sentrahai.com/sentrawiki
+- Insights: https://sentrahai.com/insights
+- Privacy Policy: https://sentrahai.com/privacy
+- Terms of Service: https://sentrahai.com/terms
+- Compact LLM Index: https://sentrahai.com/llms.txt
+- XML Sitemap: https://sentrahai.com/sitemap.xml
+
+### Contact
+
+- Organization: Sentra Healthcare Solutions (Sentra Healthcare AI)
+- Email: drferdiiskandar@sentrahai.com
+- Address: Laboratorium Technology RSIA Melinda DHAI, Kediri, Jawa Timur, Indonesia
+- LinkedIn: https://linkedin.com/company/sentra-ai
+- GitHub: https://github.com/sentraai and https://github.com/gaffercode/Sentrahai
+- X: https://x.com/sentraai
+- Instagram: https://instagram.com/sentraai

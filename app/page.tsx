@@ -21,24 +21,26 @@ import { ScrollTriggerSync } from '@/components/ui/scrolltrigger-sync'
 
 export default function Home() {
   return (
-    <main id="top" className="min-h-screen bg-background text-foreground font-sans">
+    <div id="top" className="min-h-screen bg-background text-foreground font-sans">
       <ScrollTriggerSync />
       <Navbar />
-      <Hero />
-      <ProjectSlider />
-      <AboutSentra />
-      <About />
-      <Ecosystem />
-      <Clients />
-      <SentraSim />
-      <Interlude />
-      <BlueprintStory />
-      <Showcase />
-      <Services />
-      <ClinicalSuite />
-      <ScrollGallery />
-      <FAQ />
+      <main>
+        <Hero />
+        <ProjectSlider />
+        <AboutSentra />
+        <About />
+        <Ecosystem />
+        <Clients />
+        <SentraSim />
+        <Interlude />
+        <BlueprintStory />
+        <Showcase />
+        <Services />
+        <ClinicalSuite />
+        <ScrollGallery />
+        <FAQ />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

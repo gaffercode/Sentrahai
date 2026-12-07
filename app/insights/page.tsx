@@ -1,11 +1,13 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import { Newsreader } from 'next/font/google'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { articles, formatDate } from './data'
 
 import { Reveal } from '@/components/ui/reveal'
+import { buildInsightsJsonLd, buildPageMetadata } from '@/lib/seo'
 
 // Editorial serif scoped to this page only — global brand typography untouched.
 const newsreader = Newsreader({
@@ -18,33 +20,17 @@ const serif = { fontFamily: 'var(--font-newsreader), Georgia, serif' }
 
 const mediumProfileHref = 'https://medium.com/@drferdiiskandar'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Insights',
   description:
     'Daftar tulisan asli Dr. Ferdi Iskandar yang dipublikasikan di Medium, mencakup clinical trajectory, hypothesis building, dan AI kesehatan.',
-  alternates: { canonical: '/insights' },
-  openGraph: {
-    title: 'Insights — Sentra Healthcare AI',
-    description:
-      'Daftar tulisan asli Dr. Ferdi Iskandar di Medium tentang AI kesehatan, trajectory klinis, dan kerangka hipotesis.',
-    url: 'https://sentrahai.com/insights',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Sentra Healthcare AI insights',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Insights — Sentra Healthcare AI',
-    description:
-      'Daftar tulisan asli Dr. Ferdi Iskandar di Medium tentang AI kesehatan, trajectory klinis, dan kerangka hipotesis.',
-    images: ['/opengraph-image'],
-  },
-}
+  path: '/insights',
+  ogTitle: 'Insights — Sentra Healthcare AI',
+  ogDescription:
+    'Daftar tulisan asli Dr. Ferdi Iskandar di Medium tentang AI kesehatan, trajectory klinis, dan kerangka hipotesis.',
+  ogImage: '/insights/opengraph-image',
+  ogImageAlt: 'Sentra Healthcare AI insights',
+})
 
 export default function InsightsPage() {
   const [featured, ...rest] = articles
@@ -52,11 +38,16 @@ export default function InsightsPage() {
   const bottomArticles = rest.slice(2)
   const sections = Array.from(new Set(articles.map((a) => a.category)))
   const editionDate = formatDate(featured.date)
+  const jsonLd = buildInsightsJsonLd(articles)
 
   return (
     <main
       className={`${newsreader.variable} min-h-screen bg-[#fcfbfa] text-[#191919] font-sans selection:bg-[#eae6df]`}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Utility bar */}
       <div className="border-b border-[#e6e4e0] bg-[#faf8f5]/60 backdrop-blur sticky top-0 z-50">
         <div className="max-w-[1140px] mx-auto px-6 md:px-10 h-12 flex items-center justify-between text-[11px] tracking-wider font-semibold">
@@ -119,10 +110,13 @@ export default function InsightsPage() {
                 className="block"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#faf8f5] border border-[#e6e4e0]">
-                  <img
+                  <Image
                     src={featured.image}
                     alt={featured.title}
-                    className="h-full w-full object-cover opacity-[0.95] group-hover:scale-[1.02] transition-transform duration-700 filter contrast-[0.95] brightness-[0.98]"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 740px"
+                    className="object-cover opacity-[0.95] group-hover:scale-[1.02] transition-transform duration-700 filter contrast-[0.95] brightness-[0.98]"
                   />
                 </div>
                 <p className="mt-6 text-[10px] md:text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-amber-800">
@@ -214,11 +208,12 @@ export default function InsightsPage() {
                     <p className="mt-3 text-xs text-[#6b6b6b]">{formatDate(article.date)}</p>
                   </div>
                   <div className="relative aspect-square w-full overflow-hidden bg-[#faf8f5] border border-[#e6e4e0]">
-                    {}
-                    <img
+                    <Image
                       src={article.image}
                       alt={article.title}
-                      className="h-full w-full object-cover opacity-[0.95] group-hover:scale-[1.03] transition-transform duration-500 filter contrast-[0.95] brightness-[0.98]"
+                      fill
+                      sizes="(max-width: 640px) 96px, 120px"
+                      className="object-cover opacity-[0.95] group-hover:scale-[1.03] transition-transform duration-500 filter contrast-[0.95] brightness-[0.98]"
                     />
                   </div>
                 </Link>

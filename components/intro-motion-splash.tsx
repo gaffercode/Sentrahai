@@ -4,44 +4,68 @@
 
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Volume2, VolumeX, ArrowRight, Sparkles } from 'lucide-react'
+import { Volume2, VolumeX, ArrowRight } from 'lucide-react'
 
-// The "seen" flag lives in sessionStorage; it is read as an external store so the
-// server render (never seen) and the first client render agree, and finishing the
-// intro notifies the store instead of setting state from an effect.
+// The "seen" flag lives in sessionStorage and is combined with prefers-reduced-motion.
+// Server snapshot defaults to true (skip) so SSR/non-JS crawlers see clean Sentrapedia
+// content immediately without hydration mismatch, then client hydrates and reveals the
+// splash only when unseen and motion is not reduced.
 const INTRO_SEEN_KEY = 'sentrapedia_intro_seen'
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const introSeenListeners = new Set<() => void>()
 
-function subscribeIntroSeen(listener: () => void) {
+function subscribeIntroSkip(listener: () => void) {
   introSeenListeners.add(listener)
+  const mediaQuery =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(REDUCED_MOTION_QUERY)
+      : null
+  mediaQuery?.addEventListener('change', listener)
   return () => {
     introSeenListeners.delete(listener)
+    mediaQuery?.removeEventListener('change', listener)
   }
 }
 
-function getIntroSeenSnapshot() {
-  return sessionStorage.getItem(INTRO_SEEN_KEY) === 'true'
+function getIntroSkipSnapshot() {
+  try {
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia(REDUCED_MOTION_QUERY).matches
+    ) {
+      return true
+    }
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === 'true'
+  } catch {
+    return true
+  }
 }
 
 function markIntroSeen() {
-  sessionStorage.setItem(INTRO_SEEN_KEY, 'true')
+  try {
+    sessionStorage.setItem(INTRO_SEEN_KEY, 'true')
+  } catch {
+    // Ignore storage quota/privacy restrictions
+  }
   introSeenListeners.forEach((listener) => listener())
 }
 
 export default function IntroMotionSplash() {
-  const visible = !useSyncExternalStore(subscribeIntroSeen, getIntroSeenSnapshot, () => false)
+  const visible = !useSyncExternalStore(subscribeIntroSkip, getIntroSkipSnapshot, () => true)
   const [muted, setMuted] = useState(true)
   const [progress, setProgress] = useState(0)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
+    if (!visible) return
     const video = videoRef.current
     if (video) {
       video.play().catch(() => {
         // Autoplay policy fallback
       })
     }
-  }, [])
+  }, [visible])
 
   const handleTimeUpdate = () => {
     if (!videoRef.current) return
@@ -91,6 +115,7 @@ export default function IntroMotionSplash() {
               <video
                 ref={videoRef}
                 src="/intro-motion.mp4"
+                preload="metadata"
                 playsInline
                 autoPlay
                 muted={muted}

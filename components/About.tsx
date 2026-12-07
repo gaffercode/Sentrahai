@@ -296,9 +296,10 @@ export default function About() {
               <div className="overflow-hidden">
                 <Image
                   src="/drferdi.png"
-                  alt="dr Ferdi Iskandar"
+                  alt="dr. Ferdi Iskandar — Founder & CEO Sentra Healthcare AI"
                   width={800}
                   height={800}
+                  sizes="(min-width: 1280px) 280px, 240px"
                   className="block w-full h-auto -mb-[9%]"
                 />
               </div>

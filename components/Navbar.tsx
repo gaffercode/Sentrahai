@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
 // Semua halaman nyata (route). Section anchor homepage (About/Services/Audrey)
 // tetap dapat dijangkau lewat menu overlay + scroll.
 const navLinks = [
-  { name: 'Home', href: '/' },
+  { name: 'Home', href: siteLinks.home },
   { name: 'Story', href: siteLinks.story },
   { name: 'Asisten Medis', href: siteLinks.asistenMedis },
   { name: 'Insights', href: siteLinks.insights },

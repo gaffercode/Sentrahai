@@ -3,8 +3,8 @@ import type { MetadataRoute } from 'next'
 
 import { articles } from './insights/data'
 
-const SITE_LAST_MODIFIED = new Date('2026-04-12')
-const STORY_LAST_MODIFIED = new Date('2026-04-10')
+const SITE_LAST_MODIFIED = new Date('2026-12-07')
+const STORY_LAST_MODIFIED = new Date('2026-12-07')
 const LEGAL_LAST_MODIFIED = new Date('2026-03-01')
 
 const latestArticleDate = articles.reduce(

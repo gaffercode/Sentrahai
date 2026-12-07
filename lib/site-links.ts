@@ -1,9 +1,9 @@
 // Blueprinted & built by Drferdi.
 export const siteLinks = {
-  home: '#top',
+  home: '/',
   about: '#about',
   contact: '#contact',
-  asistenMedis: 'https://sentrahai.com/asisten-medis',
+  asistenMedis: '/asisten-medis',
   insights: '/insights',
   sentrapedia: '/sentrapedia',
   ekosistem: '/ekosistem',
