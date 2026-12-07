@@ -20,7 +20,7 @@ SENTRA / SENTRAVERSE
   <img src="https://readme-typing-svg.demolab.com?font=Archivo&weight=600&size=29&duration=3400&pause=1500&color=EB5939&vCenter=true&width=720&height=44&lines=Guided+by+Human+Insight%2C+Powered+by+Artificial+Intelligence." alt="Guided by Human Insight, Powered by Artificial Intelligence." />
 </a>
 
-<b>Operational signal:</b> <code>sentrahai.com</code> · Next.js 16.3.6 App Router marketing hub, 144-disease SKDI 4A reference, and platform proxy
+<b>Operational signal:</b> <code>sentrahai.com</code> · Next.js 16.3.6 App Router marketing hub, 144-topic primary-care reference, and platform proxy
 
 <a href="https://sentrahai.com"><b>Sentra Artificial Intelligence</b></a><br />
 Sentraverse is the official public website, interactive clinical-AI showcase, and primary-care knowledge portal for Sentra Healthcare Solutions, connecting public trust, bounded CDSS demonstrations, and platform navigation without replacing licensed clinicians.
@@ -48,7 +48,7 @@ Sentraverse is the official public website, interactive clinical-AI showcase, an
 
 **Sentraverse** (`@the-abyss/sentraverse`, `projects/healthcare/sentrahai`) is the public product identity, editorial showcase, and open reference portal for **Sentra Healthcare Solutions**. Built for Indonesian frontline healthcare contexts — **Puskesmas**, **klinik pratama**, referral hospitals, licensed clinicians, and technical partners — it translates Sentra's Clinical Decision Support System (CDSS) thesis into an inspectable web surface.
 
-Unlike operational clinical dashboards or electronic medical record (EMR) systems, Sentraverse stores **no database**, **no user sessions**, and **no Protected Health Information (PHI)**. Interactive workflows on `/` (`SentraSim`, `Audrey`, `ClinicalTrajectory`, `ClinicalPrognosis`) run strictly on pre-authored synthetic scenarios, while `/sentrapedia` serves a client-side searchable compendium of 144 SKDI Level 4A primary-care conditions.
+Unlike operational clinical dashboards or electronic medical record (EMR) systems, Sentraverse stores **no database**, **no user sessions**, and **no Protected Health Information (PHI)**. Interactive workflows on `/` (`SentraSim`, `Audrey`, `ClinicalTrajectory`, `ClinicalPrognosis`) run strictly on pre-authored synthetic scenarios, while `/sentrapedia` serves a client-side searchable compendium of 144 primary-care clinical topics.
 
 <p align="center">
   <img src="https://img.shields.io/badge/SIGNAL-ZERO%20PHI%20PERSISTENCE-F43F5E?style=flat-square" alt="Zero PHI Persistence" />
@@ -67,7 +67,7 @@ Unlike operational clinical dashboards or electronic medical record (EMR) system
 <td width="33%" valign="top">
 
 <small><b><code>LAYER II · KNOWLEDGE &amp; CATALOG</code></b></small><br />
-<small>144-condition SKDI 4A primary-care compendium (`/sentrapedia`), modular ecosystem directory (`/ekosistem`), and technical wiki (`/sentrawiki`).</small>
+<small>144-topic primary-care compendium (`/sentrapedia`), modular ecosystem directory (`/ekosistem`), and technical wiki (`/sentrawiki`).</small>
 
 </td>
 <td width="33%" valign="top">
@@ -121,7 +121,7 @@ Unlike operational clinical dashboards or electronic medical record (EMR) system
 <td width="50%" valign="top">
 
 <small><b><code>ONE PROBLEM, THEN DEPTH</code></b></small><br />
-<small>Focuses on Indonesian primary-care clinical clarity (144 SKDI 4A conditions, 7 core protocols) before external platform routing.</small>
+<small>Focuses on Indonesian primary-care clinical clarity (144 clinical topics, 7 core protocols) before external platform routing.</small>
 
 </td>
 <td width="50%" valign="top">
@@ -139,7 +139,7 @@ Unlike operational clinical dashboards or electronic medical record (EMR) system
 
 <p align="center">
   <img src="https://img.shields.io/badge/LANDING-16%20SECTIONS-5B8CFF?style=flat-square" alt="Landing 16 Sections" />
-  <img src="https://img.shields.io/badge/SENTRAPEDIA-144%20SKDI%204A-8B5CF6?style=flat-square" alt="Sentrapedia 144 SKDI 4A" />
+  <img src="https://img.shields.io/badge/SENTRAPEDIA-144%20Clinical%20Topics-8B5CF6?style=flat-square" alt="Sentrapedia 144 clinical topics" />
   <img src="https://img.shields.io/badge/APIS-4%20ROUTE%20HANDLERS-22D3EE?style=flat-square" alt="APIs 4 Route Handlers" />
   <img src="https://img.shields.io/badge/HEADERS-7%20OWASP%20POLICIES-14B8A6?style=flat-square" alt="Headers 7 OWASP Policies" />
   <img src="https://img.shields.io/badge/SAFETY-NON%20MEDICAL%20DEVICE-F59E0B?style=flat-square" alt="Non Medical Device" />
@@ -214,7 +214,7 @@ flowchart TB
 <td width="50%" valign="top">
 
 <small><b><code>03 · SENTRAPEDIA (/sentrapedia)</code></b></small><br />
-<small><b>144 SKDI 4A primary-care conditions</b></small><br />
+<small><b>144 primary-care clinical topics</b></small><br />
 <small>Searchable catalog across 14 organ domains with detail drawer, <code>IntroMotionSplash</code> (<code>sessionStorage</code>), and <code>SentraAgentNodeGraph</code>.</small><br />
 <sub>IMPLEMENTED · Modal references unimplemented /api/agent-query</sub>
 
@@ -321,7 +321,7 @@ sentrahai/
 │   ├── api/                     medical-knowledge (503 + test), sentra-assist, melinda/{chat,ocr}
 │   ├── ekosistem/               Modular product catalog route (/ekosistem)
 │   ├── insights/                Article index + [slug] redirect to Medium (5 essays)
-│   ├── sentrapedia/             144-condition SKDI 4A reference route
+│   ├── sentrapedia/             144-topic primary-care reference route
 │   ├── sentrawiki/              Architecture & compliance wiki route
 │   ├── story/                   Founder narrative, leadership & clinical advisors
 │   └── privacy/, terms/         Legal pages
@@ -487,7 +487,7 @@ No expansion without one solved problem first.
 </tr>
 <tr>
 <td><small><b>What specific problem does this solve?</b></small></td>
-<td><small>Provides an audited public showcase, primary-care SKDI 4A reference (144 conditions), and reverse-proxy hub for Sentra Healthcare AI.</small></td>
+<td><small>Provides an audited public showcase, primary-care reference (144 clinical topics), and reverse-proxy hub for Sentra Healthcare AI.</small></td>
 </tr>
 <tr>
 <td><small><b>Who owns final authority?</b></small></td>

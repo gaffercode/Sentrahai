@@ -117,7 +117,6 @@ export const stats = [
 ]
 
 export const nationalSources = [
-  'SKDI - Tingkat Kemampuan 4A',
   'PPK Dokter di FKTP - KMK 1186/2022 sebagaimana diubah dengan KMK 1936/2022',
   'PNPK Kemenkes 2020 - Pedoman Nasional Pelayanan Klinis',
 ]
@@ -147,7 +146,7 @@ export const methodologySteps = [
   {
     step: '01',
     title: 'Identifikasi Penyakit',
-    desc: 'Kompendium memuat 144 kondisi dalam cakupan SKDI Tingkat Kemampuan 4A.',
+    desc: 'Kompendium memuat 144 topik klinis untuk layanan primer tanpa menetapkan tingkat kompetensi per kondisi.',
   },
   {
     step: '02',

@@ -1,5 +1,5 @@
 // Architected and built by Drferdi.
-// Sentrapedia — Static Programmatic Reference Page per SKDI 4A Condition
+// Sentrapedia — Static Programmatic Reference Page per Clinical Topic
 import {
   AlertTriangle,
   ArrowLeft,
@@ -35,7 +35,7 @@ interface DiseasePageProps {
 }
 
 function buildMetaDescription(nama: string, kode: string, definisi: string): string {
-  const prefix = `${nama} (ICD-10 ${kode}, SKDI 4A): `
+  const prefix = `${nama} (ICD-10 ${kode}): `
   const maxTotal = 158
   const remaining = maxTotal - prefix.length
   if (definisi.length <= remaining) {
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: DiseasePageProps): Promise<Me
     ogTitle: `${disease.nama} (ICD-10 ${disease.kode}) | Sentrapedia`,
     ogDescription: description,
     ogImage: '/sentrapedia/opengraph-image',
-    ogImageAlt: `${disease.nama} — Referensi Klinis SKDI 4A Sentrapedia`,
+    ogImageAlt: `${disease.nama} — Referensi Layanan Primer Sentrapedia`,
     type: 'article',
   })
 }
@@ -132,7 +132,7 @@ export default async function SentrapediaConditionPage({ params }: DiseasePagePr
                   ICD-10: {disease.kode}
                 </span>
                 <span className="border border-muted/25 bg-foreground/[0.02] px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-foreground/85">
-                  SKDI 4A · Tuntas di FKTP
+                  Referensi layanan primer
                 </span>
                 <span className="border border-muted/20 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-muted/80">
                   {categoryName}
@@ -167,7 +167,7 @@ export default async function SentrapediaConditionPage({ params }: DiseasePagePr
                   Kurasi Medis: dr. Ferdi Iskandar
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>Entitas #{String(disease.id).padStart(3, '0')} dari 144 SKDI 4A</span>
+                <span>Entitas #{String(disease.id).padStart(3, '0')} dari 144 topik klinis</span>
                 <span aria-hidden="true">·</span>
                 <span>Diperbarui Desember 2026</span>
               </div>
@@ -279,7 +279,6 @@ export default async function SentrapediaConditionPage({ params }: DiseasePagePr
                 </h2>
                 <div className="flex flex-wrap gap-2 mb-5">
                   {[
-                    'SKDI Tingkat Kemampuan 4A',
                     'Acuan PPK FKTP: KMK 1186/2022 jo. KMK 1936/2022',
                     `ICD-10 (WHO): ${disease.kode}`,
                   ].map((ref) => (

@@ -149,10 +149,10 @@ export default function SentrapediaPage() {
                   <p className={cn(typeGovernance.body, 'text-foreground/90 font-normal leading-relaxed')}>
                     Sentrapedia adalah kompendium digital dan basis pengetahuan klinis terbuka yang 
                     menyajikan standardisasi diagnostik, manifestasi gejala, protokol tatalaksana farmakologis, 
-                    dan kriteria rujukan medis untuk <strong>144 penyakit layanan tingkat pertama</strong> di Indonesia.
+                    dan kriteria rujukan medis untuk berbagai kondisi yang dijumpai di layanan primer Indonesia.
                   </p>
                   <p className={cn(typeGovernance.bodySm, 'text-muted/80 leading-relaxed')}>
-                    Cakupan kompendium mengacu pada <strong>SKDI Tingkat Kemampuan 4A</strong>. Rujukan nasional untuk
+                    Kompendium ini memuat <strong>144 topik klinis untuk layanan primer</strong>. Rujukan nasional untuk
                     panduan praktik klinis di FKTP mencakup KMK 1186/2022 sebagaimana diubah dengan{' '}
                     <a href="https://jdih.kemkes.go.id/documents/keputusan-menteri-kesehatan-nomor-hk0107menkes19362022" className="text-accent underline underline-offset-2">KMK 1936/2022</a>.
                     Gunakan pedoman yang relevan untuk tiap kondisi. Basis data ini dirancang sebagai{' '}
@@ -183,7 +183,7 @@ export default function SentrapediaPage() {
                 <span className={cn(typeGovernance.editorialDisplay, 'text-4xl md:text-5xl text-accent')}>
                   144
                 </span>
-                <span className={typeGovernance.monoMeta}>Kondisi Klinis Mandiri (SKDI 4A)</span>
+                <span className={typeGovernance.monoMeta}>Topik Klinis</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className={cn(typeGovernance.editorialDisplay, 'text-4xl md:text-5xl text-accent')}>
@@ -247,12 +247,12 @@ export default function SentrapediaPage() {
               <div className="w-8 h-8 rounded-none border border-accent/40 bg-accent/10 flex items-center justify-center text-accent mb-4">
                 <Stethoscope className="w-4 h-4" />
               </div>
-              <div className={typeGovernance.monoMeta}>Pilar 02 · Tingkat Kemampuan 4A</div>
+              <div className={typeGovernance.monoMeta}>Pilar 02 · Cakupan Layanan</div>
               <h3 className={cn(typeGovernance.editorialDisplay, 'text-lg text-white mt-2 mb-2')}>
-                Kompetensi Mandiri Tuntas
+                Batas Layanan dan Rujukan
               </h3>
               <p className={cn(typeGovernance.bodySm, 'text-muted/80 text-xs leading-relaxed')}>
-                Kondisi 4A mewajibkan dokter di FKTP (Puskesmas/Klinik Mandiri) untuk menegakkan diagnosis dan mengelola pasien secara tuntas, serta secara presisi mengenali tanda bahaya (*red flags*) saat rujukan diperlukan.
+                Pencantuman topik bukan penetapan tingkat kompetensi atau kewenangan untuk menuntaskan kasus di FKTP. Gunakan pedoman yang berlaku dan penilaian klinis untuk menentukan tata laksana dan rujukan.
               </p>
             </div>
 
@@ -571,7 +571,7 @@ export default function SentrapediaPage() {
                 </div>
                 <h3 className="font-jakarta text-base font-bold text-white mb-1.5">Claude 3.7 / 3.5 Sonnet</h3>
                 <p className="text-xs text-muted/80 leading-relaxed">
-                  Digunakan untuk penalaran diagnostik diferensial kompleks (*long-chain reasoning*) dengan ground-truth dosis obat dan kontraindikasi SKDI 4A.
+                  Digunakan untuk penalaran diagnostik diferensial kompleks (*long-chain reasoning*) dengan referensi klinis yang perlu diverifikasi sesuai konteks pasien.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-muted/15 font-mono text-[10px] text-muted/60">
@@ -679,7 +679,7 @@ export default function SentrapediaPage() {
                   {selectedDisease.nama}
                 </div>
                 <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 border border-accent/40 bg-accent/10 text-accent font-mono text-[10px] uppercase tracking-wider font-bold">
-                  SKDI 4A: Penatalaksanaan Mandiri Tuntas di FKTP
+                  Referensi layanan primer
                 </div>
               </div>
               <button

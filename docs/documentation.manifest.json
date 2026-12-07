@@ -92,7 +92,7 @@
       "state": "documented",
       "document": "docs/security/REGULATORY_SAFETY.md",
       "evidence": ["LICENSE", "app/terms/page.tsx", "components/sentrapedia/diseases-data.ts", "public/llms.txt"],
-      "rationale": "Documented non-medical-device boundary, licensed clinician terminal authority, synthetic demo disclosures, SKDI 4A references, and escalation path."
+      "rationale": "Documented non-medical-device boundary, licensed clinician terminal authority, synthetic demo disclosures, primary-care references, and escalation path."
     }
   },
   "deliverables": {
@@ -196,7 +196,7 @@
       "state": "documented",
       "document": "docs/security/REGULATORY_SAFETY.md",
       "evidence": ["LICENSE", "app/terms/page.tsx", "components/sentrapedia/diseases-data.ts", "public/llms.txt"],
-      "rationale": "Applies because Sentraverse presents healthcare CDSS workflows, SKDI 4A clinical guidance, and quantitative clinical claims requiring physician stewardship."
+      "rationale": "Applies because Sentraverse presents healthcare CDSS workflows, primary-care clinical guidance, and quantitative clinical claims requiring physician stewardship."
     },
     "collaboration": {
       "state": "documented",

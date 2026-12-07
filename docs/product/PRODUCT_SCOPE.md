@@ -6,12 +6,12 @@
 
 ## 1. Purpose & Problem Statement
 
-Sentraverse is the public marketing website, clinical-AI product showcase, and open reference hub for **Sentra Healthcare AI** (`sentrahai.com`). It translates Sentra's clinical decision-support mission, medical governance boundaries, primary-care disease reference, and ecosystem architecture into a single public web surface.
+Sentraverse is the public marketing website, clinical-AI product showcase, and open reference hub for **Sentra Healthcare AI** (`sentrahai.com`). It translates Sentra's clinical decision-support mission, medical governance boundaries, clinical reference, and ecosystem architecture into a single public web surface.
 
 ### Problems Addressed
 
 1. **Legibility of clinical AI posture**: External clinicians, Puskesmas/hospital operators, and technical partners need clear, bounded visibility into how Sentra's Clinical Decision Support System (CDSS) assists reasoning without claiming to replace licensed clinicians.
-2. **Primary-care clinical reference access**: Indonesian primary-care clinicians (FKTP) and health-AI integrators need fast lookup of 144 SKDI 4A conditions mapped to ICD-10 codes, first-line therapies, and referral red flags (`/sentrapedia`).
+2. **Primary-care clinical reference access**: Indonesian primary-care clinicians (FKTP) and health-AI integrators need fast lookup of 144 clinical topics mapped to ICD-10 codes, first-line therapies, and referral red flags (`/sentrapedia`).
 3. **Ecosystem & platform routing**: Visitors need unified discovery across Sentra's narrative landing page (`/`), founder & clinical advisory context (`/story`), published essays (`/insights`), modular product catalog (`/ekosistem`), technical knowledge base (`/sentrawiki`), legal notices (`/privacy`, `/terms`), and upstream platform proxies (`/dashboard`, `/asisten-medis`).
 
 ---
@@ -38,7 +38,7 @@ Sentraverse is the public marketing website, clinical-AI product showcase, and o
 | `/story` | [app/story/page.tsx](../../app/story/page.tsx) | Founder narrative, clinical advisors, team profiles, and milestone story |
 | `/insights` | [app/insights/page.tsx](../../app/insights/page.tsx) | Editorial index displaying 5 Medium/Substack publications from [app/insights/data.ts](../../app/insights/data.ts) |
 | `/insights/[slug]` | [app/insights/[slug]/page.tsx](../../app/insights/[slug]/page.tsx) | Statically generated per-slug metadata + `permanentRedirect` to external Medium articles (`robots: index=false, follow=true`) |
-| `/sentrapedia` | [app/sentrapedia/page.tsx](../../app/sentrapedia/page.tsx) | Interactive search & 14-specialty filter over 144 SKDI 4A conditions (`components/sentrapedia/diseases-data.ts`), detail drawer, `IntroMotionSplash` (`sessionStorage`), and `SentraAgentNodeGraph` |
+| `/sentrapedia` | [app/sentrapedia/page.tsx](../../app/sentrapedia/page.tsx) | Interactive search & 14-specialty filter over 144 clinical topics (`components/sentrapedia/diseases-data.ts`), detail drawer, `IntroMotionSplash` (`sessionStorage`), and `SentraAgentNodeGraph` |
 | `/ekosistem` | [app/ekosistem/page.tsx](../../app/ekosistem/page.tsx) | Filterable catalog of Sentra modules and status classifications (`components/ekosistem/data.ts`) |
 | `/sentrawiki` | [app/sentrawiki/page.tsx](../../app/sentrawiki/page.tsx) | Scroll-spied architecture, governance, engine cards, and compliance overview adapted from internal Sentra documentation |
 | `/privacy` | [app/privacy/page.tsx](../../app/privacy/page.tsx) | User-facing Bahasa Indonesia privacy policy |

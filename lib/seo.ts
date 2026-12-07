@@ -141,7 +141,7 @@ export function buildOrganizationGraph() {
           'Healthcare AI',
           'Medical Diagnostics',
           'Patient Safety',
-          'SKDI 4A Primary Care',
+          'Primary-care clinical reference',
         ],
       },
       {
@@ -270,7 +270,7 @@ export function buildSentrapediaJsonLd(stats: { diseaseCount: number; categoryCo
         '@id': `${url}#webpage`,
         url,
         name: 'Sentrapedia — Kompendium Klinis Layanan Primer Indonesia',
-        description: `Basis pengetahuan klinis terbuka mencakup ${stats.diseaseCount} kondisi SKDI Tingkat Kemampuan 4A dalam ${stats.categoryCount} domain spesialisasi organ untuk layanan primer Indonesia.`,
+        description: `Basis pengetahuan klinis terbuka mencakup ${stats.diseaseCount} topik klinis dalam ${stats.categoryCount} domain spesialisasi organ untuk layanan primer Indonesia.`,
         inLanguage: 'id-ID',
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ORG_ID },
@@ -281,8 +281,8 @@ export function buildSentrapediaJsonLd(stats: { diseaseCount: number; categoryCo
       {
         '@type': 'Dataset',
         '@id': datasetId,
-        name: 'Sentrapedia SKDI 4A Clinical Knowledge Dataset',
-        description: `Kompendium klinis terstruktur berisi ${stats.diseaseCount} kondisi SKDI 4A pada ${stats.categoryCount} domain organ (ICD-10, manifestasi gejala, kriteria diagnosis, terapi lini pertama, dan kriteria rujukan). Disusun sebagai referensi alat bantu keputusan klinis (non-medical-device CDSS), bukan pengganti penilaian medis profesional.`,
+        name: 'Sentrapedia Primary-Care Clinical Knowledge Dataset',
+        description: `Kompendium klinis terstruktur berisi ${stats.diseaseCount} topik klinis pada ${stats.categoryCount} domain organ (ICD-10, manifestasi gejala, kriteria diagnosis, terapi lini pertama, dan kriteria rujukan). Disusun sebagai referensi alat bantu keputusan klinis (non-medical-device CDSS), bukan pengganti penilaian medis profesional.`,
         url,
         inLanguage: 'id-ID',
         creator: { '@id': FOUNDER_ID },
@@ -299,7 +299,7 @@ export function buildSentrapediaJsonLd(stats: { diseaseCount: number; categoryCo
           'Referral red flags',
         ],
         keywords: [
-          'SKDI 4A',
+          'Referensi layanan primer',
           'ICD-10',
           'FKTP',
           'Puskesmas',

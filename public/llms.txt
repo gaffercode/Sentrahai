@@ -4,7 +4,7 @@
 
 Sentra Healthcare AI functions strictly as a clinical decision support co-pilot, not a replacement for licensed medical judgment and not a registered medical device. Final diagnostic, therapeutic, and referral responsibility remains with licensed healthcare professionals ("Guided by Human Insight, Powered by Artificial Intelligence" / "The doctor decides, Sentra clarifies").
 
-Core clinical architecture: seven clinical protocols (NLP Anamnesis Synthesis, Bayesian Diagnostic Probabilities mapped to ICD-10, Clinical Trajectory Modeling, OCR Clinical Extraction, Pharmaceutical Guidance, Referral Automation, and Prognostic Modeling) alongside Sentrapedia's 144 standalone SKDI Competency Level 4A primary-care conditions across 14 organ specialty domains. Developed with RSIA Melinda DHAI and piloted at Puskesmas Balowerti Kota Kediri (45,030 validated patient case records; reported pilot figures of 97.2% emergency triage accuracy, 40% misdiagnosis reduction, and 3x faster clinical decision-making).
+Core clinical architecture: seven clinical protocols (NLP Anamnesis Synthesis, Bayesian Diagnostic Probabilities mapped to ICD-10, Clinical Trajectory Modeling, OCR Clinical Extraction, Pharmaceutical Guidance, Referral Automation, and Prognostic Modeling) alongside Sentrapedia's 144 standalone primary-care clinical topics across 14 organ specialty domains. Developed with RSIA Melinda DHAI and piloted at Puskesmas Balowerti Kota Kediri (45,030 validated patient case records; reported pilot figures of 97.2% emergency triage accuracy, 40% misdiagnosis reduction, and 3x faster clinical decision-making).
 
 Founder, CEO & Clinical Steward: dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM (licensed physician with 15+ years of clinical experience and 10+ years as hospital CEO, specializing in clinical governance and medical malpractice analysis). Contact: drferdiiskandar@sentrahai.com · Laboratorium Technology RSIA Melinda DHAI, Kediri, Jawa Timur, Indonesia.
 
@@ -13,7 +13,7 @@ Founder, CEO & Clinical Steward: dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM (lic
 - [Homepage](https://sentrahai.com/): Product overview, clinical simulation, 7 core clinical protocols, pilot validation summary, and FAQ.
 - [Our Story](https://sentrahai.com/story): Founding narrative by dr. Ferdi Iskandar, clinical team, and pilot validation sites (RSIA Melinda DHAI and Puskesmas Balowerti Kota Kediri).
 - [Asisten Medis](https://sentrahai.com/asisten-medis): Primary-care clinical assistant gateway for rapid triage, diagnostic support, and EMR workflow alignment.
-- [Sentrapedia](https://sentrahai.com/sentrapedia): Open primary-care clinical compendium covering 144 SKDI Competency Level 4A conditions across 14 organ specialty domains with ICD-10 codes, static condition pages, and MedicalCondition JSON-LD. General FKTP practice-guideline reference: KMK 1186/2022 as amended by [KMK 1936/2022](https://jdih.kemkes.go.id/documents/keputusan-menteri-kesehatan-nomor-hk0107menkes19362022). This reference does not indicate condition-by-condition clinical review.
+- [Sentrapedia](https://sentrahai.com/sentrapedia): Open primary-care clinical compendium covering 144 clinical topics across 14 organ specialty domains with ICD-10 codes, static condition pages, and MedicalCondition JSON-LD. General FKTP practice-guideline reference: KMK 1186/2022 as amended by [KMK 1936/2022](https://jdih.kemkes.go.id/documents/keputusan-menteri-kesehatan-nomor-hk0107menkes19362022). This reference does not indicate condition-by-condition clinical review.
 - [Ekosistem Produk](https://sentrahai.com/ekosistem): Directory of Sentra modular clinical products (AADI, Audrey, Intelligence Dashboard, Sentra Assist, Telemedicine, Med-Cognitive, ReferraLink, MELLY, Melinda Dashboard, Melinda Shield, POGS, CDOS, TRIAGE, PREDICTION) and monorepo applications.
 - [SentraWiki](https://sentrahai.com/sentrawiki): Technical architecture documentation for Abyss Monorepo, Crown Jewel engines, AGENTS.md governance, Zero PHI posture, and regulatory alignment.
 - [Sentra Insights](https://sentrahai.com/insights): Original essays and clinical trajectory hypotheses authored by dr. Ferdi Iskandar.
@@ -23,8 +23,8 @@ Founder, CEO & Clinical Steward: dr. Ferdi Iskandar, S.H., M.Kn., CMDC, CLM (lic
 ## Extended Reference and Discovery
 
 - [Full Knowledge Reference](https://sentrahai.com/llms-full.txt): Complete Markdown reference including all 14 Sentrapedia domains, 14 modular ecosystem products, and all 12 FAQ Q&As.
-- [XML Sitemap](https://sentrahai.com/sitemap.xml): Canonical XML index of all 152 public routes on sentrahai.com, including all 144 static Sentrapedia SKDI 4A condition pages.
-- [Sample Sentrapedia Condition Page](https://sentrahai.com/sentrapedia/common-cold-pilek-biasa): Example static clinical reference page (Common Cold, ICD-10 J00, SKDI 4A) with MedicalCondition JSON-LD.
+- [XML Sitemap](https://sentrahai.com/sitemap.xml): Canonical XML index of all 152 public routes on sentrahai.com, including all 144 static Sentrapedia topic pages.
+- [Sample Sentrapedia Condition Page](https://sentrahai.com/sentrapedia/common-cold-pilek-biasa): Example static clinical reference page (Common Cold, ICD-10 J00) with MedicalCondition JSON-LD.
 
 ## Founder Profiles
 

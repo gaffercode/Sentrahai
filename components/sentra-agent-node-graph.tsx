@@ -216,7 +216,7 @@ export default function SentraAgentNodeGraph({ className = '' }: { className?: s
                   }}
                 >
                   <span style={{ fontSize: 8, color: 'rgba(255,255,255,0.45)' }}>
-                    144 Penyakit SKDI 4A FKTP
+                    144 Topik Klinis FKTP
                   </span>
                 </div>
               </div>
@@ -487,7 +487,7 @@ export default function SentraAgentNodeGraph({ className = '' }: { className?: s
                 display: 'block',
               }}
             >
-              <strong className="text-accent">Diagnosis 4A:</strong> Preeklamsia Berat (O14.9).
+              <strong className="text-accent">Contoh topik:</strong> Preeklamsia Berat (O14.9).
               <br />
               <strong className="text-foreground/80">Grounding AI:</strong> Claude, Gemini & GPT tersinkron dosis MgSO4 & kriteria rujukan FKTP.
             </span>
