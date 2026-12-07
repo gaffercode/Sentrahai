@@ -155,7 +155,7 @@ export default function EkosistemPage() {
                       className="mt-auto inline-flex w-fit items-center gap-2 pt-4 font-jakarta text-xs font-bold uppercase tracking-widest text-muted/60 transition-colors hover:text-muted"
                     >
                       <Github size={16} strokeWidth={1.5} />
-                      Klik di sini
+                      Lihat di GitHub — {product.name}
                     </a>
                   </div>
 

@@ -121,9 +121,12 @@ export default function FAQ() {
                 return (
                   <Reveal key={i} delay={Math.min(itemIndex * 0.05, 0.2)}>
                     <button
+                      type="button"
+                      id={`faq-trigger-${i}`}
                       className="w-full flex items-start justify-between gap-4 py-6 text-left group"
                       onClick={() => setOpenIndex(isOpen ? null : i)}
                       aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${i}`}
                     >
                       <span className="text-[17px] font-medium leading-snug group-hover:text-accent transition-colors">
                         {item.q}
@@ -136,11 +139,26 @@ export default function FAQ() {
                       </span>
                     </button>
 
-                    {isOpen && (
-                      <p className="pb-6 leading-relaxed text-[15px]" style={{ color: `${INK}b3` }}>
-                        {item.a}
-                      </p>
-                    )}
+                    <div
+                      id={`faq-panel-${i}`}
+                      role="region"
+                      aria-labelledby={`faq-trigger-${i}`}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                        isOpen
+                          ? 'grid-rows-[1fr] opacity-100'
+                          : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                      }`}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <p
+                          className="pb-6 leading-relaxed text-[15px]"
+                          style={{ color: `${INK}b3` }}
+                        >
+                          {item.a}
+                        </p>
+                      </div>
+                    </div>
                   </Reveal>
                 )
               })}

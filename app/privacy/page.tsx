@@ -2,16 +2,40 @@ import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd } from '@/lib/seo'
+
+const PRIVACY_DESCRIPTION =
+  'Kebijakan privasi Sentra Healthcare AI — bagaimana kami mengumpulkan, menggunakan, dan melindungi data Anda.'
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Kebijakan Privasi',
-  description:
-    'Kebijakan privasi Sentra Healthcare AI — bagaimana kami mengumpulkan, menggunakan, dan melindungi data Anda.',
-  alternates: { canonical: '/privacy' },
-}
+  description: PRIVACY_DESCRIPTION,
+  path: '/privacy',
+})
+
+const webPageJsonLd = buildWebPageJsonLd({
+  path: '/privacy',
+  name: 'Kebijakan Privasi — Sentra Healthcare AI',
+  description: PRIVACY_DESCRIPTION,
+  dateModified: '2026-03-01',
+})
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Beranda', path: '/' },
+  { name: 'Kebijakan Privasi', path: '/privacy' },
+])
 
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-background text-foreground font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-[800px] mx-auto px-6 md:px-12 py-32">
         <Link
           href="/"

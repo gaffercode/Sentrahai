@@ -2,9 +2,10 @@
 import type { MetadataRoute } from 'next'
 
 import { articles } from './insights/data'
+import { DISEASES, getDiseaseSlug } from '@/components/sentrapedia/data'
 
-const SITE_LAST_MODIFIED = new Date('2026-04-12')
-const STORY_LAST_MODIFIED = new Date('2026-04-10')
+const SITE_LAST_MODIFIED = new Date('2026-12-07')
+const STORY_LAST_MODIFIED = new Date('2026-12-07')
 const LEGAL_LAST_MODIFIED = new Date('2026-03-01')
 
 const latestArticleDate = articles.reduce(
@@ -65,5 +66,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    ...DISEASES.map((disease) => ({
+      url: `https://sentrahai.com/sentrapedia/${getDiseaseSlug(disease)}`,
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ]
 }
