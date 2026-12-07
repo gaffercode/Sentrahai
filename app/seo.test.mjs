@@ -295,6 +295,18 @@ test('all 144 Sentrapedia diseases produce unique slugs and valid MedicalConditi
   assert.ok(Array.isArray(condition.signOrSymptom) && condition.signOrSymptom.length > 0)
   assert.equal(webPage.author['@id'], seoMod.FOUNDER_ID)
   assert.equal(webPage.publisher['@id'], seoMod.ORG_ID)
+  assert.equal(Object.hasOwn(webPage, 'lastReviewed'), false, 'Do not infer a clinical review date')
+  assert.equal(Object.hasOwn(webPage, 'dateModified'), false, 'Do not infer an editorial change date')
+
+  const withDates = seoMod.buildDiseaseJsonLd({
+    disease: sample,
+    slug: sampleSlug,
+    categoryName: sample.kategori,
+    lastReviewed: '2025-01-01',
+    dateModified: '2025-02-01',
+  })['@graph'].find((n) => n['@type'] === 'MedicalWebPage')
+  assert.equal(withDates.lastReviewed, '2025-01-01')
+  assert.equal(withDates.dateModified, '2025-02-01')
   assert.equal(breadcrumb.itemListElement.length, 3)
 })
 

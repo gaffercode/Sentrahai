@@ -40,7 +40,7 @@ Sentra AI's clinical decision engine executes seven structured protocols:
 
 ## 3. Sentrapedia — 144 SKDI 4A Conditions Across 14 Organ Domains
 
-Sentrapedia (https://sentrahai.com/sentrapedia) is an open Indonesian primary-care clinical knowledge compendium curated by dr. Ferdi Iskandar. It aligns with Standar Kompetensi Dokter Indonesia (SKDI Competency Level 4A), Permenkes No. 5/2014, KMK No. HK.01.07/MENKES/1186/2022, and PNPK Kemenkes guidelines. Each of the 144 conditions has its own static reference page at `https://sentrahai.com/sentrapedia/<slug>` (indexed in `https://sentrahai.com/sitemap.xml`) with `MedicalCondition` JSON-LD covering ICD-10 codes, clinical definition, symptoms, diagnostic criteria, first-line pharmacotherapy, and referral red flags.
+Sentrapedia (https://sentrahai.com/sentrapedia) is an open Indonesian primary-care clinical knowledge compendium curated by dr. Ferdi Iskandar. Its scope follows Standar Kompetensi Dokter Indonesia (SKDI Competency Level 4A). The general FKTP practice-guideline reference is KMK 1186/2022 as amended by [KMK 1936/2022](https://jdih.kemkes.go.id/documents/keputusan-menteri-kesehatan-nomor-hk0107menkes19362022). Use verified condition-specific guidance where relevant; the general reference does not establish condition-by-condition clinical review. Each of the 144 conditions has its own static reference page at `https://sentrahai.com/sentrapedia/<slug>` (listed in `https://sentrahai.com/sitemap.xml`) with `MedicalCondition` JSON-LD covering ICD-10 codes, clinical definition, symptoms, diagnostic criteria, first-line pharmacotherapy, and referral red flags.
 
 ### The 14 Organ Specialty Domains
 

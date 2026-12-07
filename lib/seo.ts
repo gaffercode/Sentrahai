@@ -459,11 +459,11 @@ export function buildDiseaseJsonLd(input: {
   slug: string
   categoryName: string
   lastReviewed?: string
+  dateModified?: string
 }) {
   const path = `/sentrapedia/${input.slug}`
   const url = toAbsoluteUrl(path)
   const conditionId = `${url}#condition`
-  const lastReviewed = input.lastReviewed ?? '2026-12-07'
 
   return {
     '@context': 'https://schema.org',
@@ -475,8 +475,8 @@ export function buildDiseaseJsonLd(input: {
         name: `${input.disease.nama} (ICD-10 ${input.disease.kode}) — Sentrapedia`,
         description: input.disease.definisi,
         inLanguage: 'id-ID',
-        lastReviewed,
-        dateModified: lastReviewed,
+        ...(input.lastReviewed ? { lastReviewed: input.lastReviewed } : {}),
+        ...(input.dateModified ? { dateModified: input.dateModified } : {}),
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': conditionId },
         mainEntity: { '@id': conditionId },

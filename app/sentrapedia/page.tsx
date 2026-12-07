@@ -152,8 +152,10 @@ export default function SentrapediaPage() {
                     dan kriteria rujukan medis untuk <strong>144 penyakit layanan tingkat pertama</strong> di Indonesia.
                   </p>
                   <p className={cn(typeGovernance.bodySm, 'text-muted/80 leading-relaxed')}>
-                    Disusun berlandaskan <strong>Standar Kompetensi Dokter Indonesia (SKDI Tingkat Kemampuan 4A)</strong>, 
-                    Permenkes No. 5/2014, dan KMK No. HK.01.07/MENKES/1186/2022. Basis data ini dirancang sebagai 
+                    Cakupan kompendium mengacu pada <strong>SKDI Tingkat Kemampuan 4A</strong>. Rujukan nasional untuk
+                    panduan praktik klinis di FKTP mencakup KMK 1186/2022 sebagaimana diubah dengan{' '}
+                    <a href="https://jdih.kemkes.go.id/documents/keputusan-menteri-kesehatan-nomor-hk0107menkes19362022" className="text-accent underline underline-offset-2">KMK 1936/2022</a>.
+                    Gunakan pedoman yang relevan untuk tiap kondisi. Basis data ini dirancang sebagai{' '}
                     <strong> Universal Clinical Grounding Engine</strong> yang dapat diakses langsung oleh tenaga medis 
                     maupun dihubungkan via API/RAG ke berbagai model kecerdasan buatan terdepan seperti 
                     <strong> Claude (Anthropic), Gemini (Google), ChatGPT (OpenAI), Audrey (Sentra HAI)</strong>, serta sistem agen klinis kustom.
@@ -753,7 +755,7 @@ export default function SentrapediaPage() {
                   Dasar Regulasi & Konsensus
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {['Permenkes 5/2014', 'KMK 1186/2022', 'WHO Guidelines', 'ICD-10 (WHO)'].map((ref) => (
+                  {['Acuan PPK FKTP: KMK 1186/2022 jo. KMK 1936/2022', 'ICD-10 (WHO)'].map((ref) => (
                     <span
                       key={ref}
                       className="border border-muted/25 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted/70"

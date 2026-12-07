@@ -234,13 +234,13 @@ export default function SentraAgentNodeGraph({ className = '' }: { className?: s
                     style={{ background: '#b8ac99' }}
                   />
                   <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.4)' }}>
-                    Standard
+                    PPK FKTP
                   </span>
                 </div>
                 <span
                   style={{ fontSize: 9, color: 'rgba(255,255,255,0.7)', fontWeight: 500 }}
                 >
-                  Permenkes 5/2014
+                  KMK 1186/2022 jo. 1936/2022
                 </span>
               </div>
               {/* Universal AI API / Integration */}

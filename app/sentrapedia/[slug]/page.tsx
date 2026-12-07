@@ -87,7 +87,6 @@ export default async function SentrapediaConditionPage({ params }: DiseasePagePr
     disease,
     slug,
     categoryName,
-    lastReviewed: '2026-12-07',
   })
 
   return (
@@ -281,8 +280,7 @@ export default async function SentrapediaConditionPage({ params }: DiseasePagePr
                 <div className="flex flex-wrap gap-2 mb-5">
                   {[
                     'SKDI Tingkat Kemampuan 4A',
-                    'Permenkes No. 5/2014',
-                    'KMK No. HK.01.07/MENKES/1186/2022',
+                    'Acuan PPK FKTP: KMK 1186/2022 jo. KMK 1936/2022',
                     `ICD-10 (WHO): ${disease.kode}`,
                   ].map((ref) => (
                     <span
@@ -294,7 +292,8 @@ export default async function SentrapediaConditionPage({ params }: DiseasePagePr
                   ))}
                 </div>
                 <p className="font-inter text-xs md:text-sm leading-relaxed text-muted/80">
-                  Sentrapedia merupakan kompendium referensi pendukung keputusan klinis (Clinical
+                  Acuan umum ini tidak menunjukkan verifikasi klinis per kondisi. Sentrapedia merupakan
+                  kompendium referensi pendukung keputusan klinis (Clinical
                   Decision Support System) dan bukan pengganti pemeriksaan medis langsung maupun
                   alat kesehatan terdaftar. Seluruh keputusan diagnosis, dosis farmakoterapi, dan
                   rujukan tetap menjadi tanggung jawab penuh dokter dan tenaga kesehatan berlisensi.
