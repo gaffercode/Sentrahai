@@ -18,7 +18,10 @@ export type Category = {
   desc: string
 }
 
-export { DISEASES } from './diseases-data'
+import { slugifyDiseaseName } from '@/lib/seo'
+import { DISEASES } from './diseases-data'
+
+export { DISEASES, slugifyDiseaseName }
 
 export const CATEGORIES: Category[] = [
   {
@@ -162,3 +165,40 @@ export const methodologySteps = [
     desc: 'Poin kunci diagnosis dan tatalaksana diringkas berbasis evidence-based medicine.',
   },
 ]
+
+export function getDiseaseSlug(disease: Pick<Disease, 'nama'>): string {
+  return slugifyDiseaseName(disease.nama)
+}
+
+const DISEASE_BY_SLUG = new Map<string, Disease>(
+  DISEASES.map((disease) => [getDiseaseSlug(disease), disease])
+)
+
+export function getDiseaseBySlug(slug: string): Disease | undefined {
+  return DISEASE_BY_SLUG.get(slug)
+}
+
+export function getCategoryName(categoryId: string): string {
+  return CATEGORIES.find((category) => category.id === categoryId)?.name ?? categoryId
+}
+
+export function getRelatedDiseases(disease: Disease, limit = 6): Disease[] {
+  return DISEASES.filter((item) => item.kategori === disease.kategori && item.id !== disease.id).slice(
+    0,
+    limit
+  )
+}
+
+export function getAdjacentDiseases(disease: Disease): {
+  prev: Disease | null
+  next: Disease | null
+} {
+  const index = DISEASES.findIndex((item) => item.id === disease.id)
+  if (index === -1) {
+    return { prev: null, next: null }
+  }
+  return {
+    prev: index > 0 ? DISEASES[index - 1] : null,
+    next: index < DISEASES.length - 1 ? DISEASES[index + 1] : null,
+  }
+}

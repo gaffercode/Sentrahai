@@ -8,6 +8,15 @@ export const FOUNDER_ID = 'https://sentrahai.com/#founder'
 export const WEBSITE_ID = 'https://sentrahai.com/#website'
 export const SOFTWARE_ID = 'https://sentrahai.com/#software'
 
+export function slugifyDiseaseName(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
 const DEFAULT_OG_IMAGE = '/opengraph-image'
 
 function toAbsoluteUrl(path: string): string {
@@ -430,6 +439,88 @@ export function buildInsightsJsonLd(
       buildBreadcrumbListNode([
         { name: 'Beranda', path: '/' },
         { name: 'Insights', path: '/insights' },
+      ]),
+    ],
+  }
+}
+
+export function buildDiseaseJsonLd(input: {
+  disease: {
+    id: number
+    nama: string
+    kategori: string
+    kode: string
+    definisi: string
+    gejala: string[]
+    diagnosis: string
+    terapi: string
+    rujukan: string
+  }
+  slug: string
+  categoryName: string
+  lastReviewed?: string
+}) {
+  const path = `/sentrapedia/${input.slug}`
+  const url = toAbsoluteUrl(path)
+  const conditionId = `${url}#condition`
+  const lastReviewed = input.lastReviewed ?? '2026-12-07'
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'MedicalWebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: `${input.disease.nama} (ICD-10 ${input.disease.kode}) — Sentrapedia`,
+        description: input.disease.definisi,
+        inLanguage: 'id-ID',
+        lastReviewed,
+        dateModified: lastReviewed,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': conditionId },
+        mainEntity: { '@id': conditionId },
+        author: { '@id': FOUNDER_ID },
+        publisher: { '@id': ORG_ID },
+        medicalAudience: {
+          '@type': 'MedicalAudience',
+          audienceType: 'Clinician',
+        },
+      },
+      {
+        '@type': 'MedicalCondition',
+        '@id': conditionId,
+        name: input.disease.nama,
+        description: input.disease.definisi,
+        url,
+        code: {
+          '@type': 'MedicalCode',
+          codeValue: input.disease.kode,
+          codingSystem: 'ICD-10',
+        },
+        signOrSymptom: input.disease.gejala.map((symptom) => ({
+          '@type': 'MedicalSymptom',
+          name: symptom,
+        })),
+        typicalTest: {
+          '@type': 'MedicalTest',
+          name: `Kriteria Diagnosis ${input.disease.nama}`,
+          description: input.disease.diagnosis,
+        },
+        possibleTreatment: {
+          '@type': 'MedicalTherapy',
+          name: `Protokol Tatalaksana Lini Pertama ${input.disease.nama}`,
+          description: input.disease.terapi,
+        },
+        relevantSpecialty: {
+          '@type': 'MedicalSpecialty',
+          name: input.categoryName,
+        },
+      },
+      buildBreadcrumbListNode([
+        { name: 'Beranda', path: '/' },
+        { name: 'Sentrapedia', path: '/sentrapedia' },
+        { name: input.disease.nama, path },
       ]),
     ],
   }

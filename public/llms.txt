@@ -19,7 +19,7 @@ Sentra Healthcare AI functions strictly as a clinical decision support co-pilot,
 ## Clinical Engine and Sentrapedia Scope
 
 - Seven core clinical protocols: NLP Anamnesis Synthesis, Bayesian Diagnostic Probabilities (ICD-10 mapped), Clinical Trajectory Modeling, OCR Clinical Extraction, Pharmaceutical Guidance, Referral Automation, and Prognostic Modeling.
-- Sentrapedia covers 144 standalone primary-care conditions (SKDI 4A) across 14 organ specialty domains with ICD-10 codes, clinical definitions, symptoms, diagnostic criteria, first-line pharmacotherapy, and referral red flags.
+- Sentrapedia covers 144 standalone primary-care conditions (SKDI 4A) across 14 organ specialty domains with ICD-10 codes, clinical definitions, symptoms, diagnostic criteria, first-line pharmacotherapy, and referral red flags. Each condition has its own static reference page at `https://sentrahai.com/sentrapedia/<slug>` with `MedicalCondition` JSON-LD (all 144 URLs are indexed in `https://sentrahai.com/sitemap.xml`).
 - Pilot validation context: developed with RSIA Melinda DHAI and piloted at Puskesmas Balowerti Kota Kediri (45,030 validated patient case records; reported pilot figures of 97.2% emergency triage accuracy, 40% misdiagnosis reduction, and 3x faster clinical decision-making).
 
 ## Founder and Governance

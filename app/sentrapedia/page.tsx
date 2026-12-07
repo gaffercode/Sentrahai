@@ -2,6 +2,7 @@
 // Sentrapedia — Kompendium Klinis & Basis Pengetahuan Layanan Primer Indonesia
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -9,6 +10,7 @@ import {
   CATEGORIES,
   DISEASES,
   type Disease,
+  getDiseaseSlug,
   internationalSources,
   methodologySteps,
   nationalSources,
@@ -18,6 +20,7 @@ import {
 import SentraAgentNodeGraph from '@/components/sentra-agent-node-graph'
 import IntroMotionSplash from '@/components/intro-motion-splash'
 import { layoutGovernance, typeGovernance } from '@/lib/design-governance'
+import { buildSentrapediaJsonLd } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 import {
   Code2,
@@ -36,6 +39,11 @@ import {
   Database,
   ArrowRight,
 } from 'lucide-react'
+
+const sentrapediaJsonLd = buildSentrapediaJsonLd({
+  diseaseCount: DISEASES.length,
+  categoryCount: CATEGORIES.length,
+})
 
 export default function SentrapediaPage() {
   const [search, setSearch] = useState('')
@@ -92,6 +100,10 @@ export default function SentrapediaPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-accent selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(sentrapediaJsonLd) }}
+      />
       {/* Cinematic Motion Intro Splash on Opening */}
       <IntroMotionSplash />
 
@@ -391,33 +403,49 @@ export default function SentrapediaPage() {
             <span className={typeGovernance.monoMeta}>{filtered.length} dari 144 entitas</span>
           </div>
           <div className="flex flex-col">
-            {filtered.map((d) => (
-              <button
-                key={d.id}
-                onClick={() => openSidebar(d)}
-                className="group flex items-start gap-4 border-b border-muted/15 py-4 text-left transition-colors hover:bg-foreground/[0.02]"
-              >
-                <div className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted/30 transition-colors group-hover:bg-accent" />
-                <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0 max-w-[640px]">
-                    <div className="font-jakarta text-[15px] font-semibold text-foreground group-hover:text-accent transition-colors flex items-center gap-2">
-                      <span>{d.nama}</span>
+            {filtered.map((d) => {
+              const slug = getDiseaseSlug(d)
+              return (
+                <div
+                  key={d.id}
+                  className="group flex items-center gap-3 border-b border-muted/15 py-4 transition-colors hover:bg-foreground/[0.02]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => openSidebar(d)}
+                    className="flex min-w-0 flex-1 items-start gap-4 text-left"
+                  >
+                    <div className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted/30 transition-colors group-hover:bg-accent" />
+                    <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0 max-w-[640px]">
+                        <div className="font-jakarta text-[15px] font-semibold text-foreground group-hover:text-accent transition-colors flex items-center gap-2">
+                          <span>{d.nama}</span>
+                        </div>
+                        <div className={cn(typeGovernance.bodySm, 'mt-1 line-clamp-1 text-xs text-muted/80')}>
+                          {d.definisi}
+                        </div>
+                      </div>
+                      <div className="flex shrink-0 gap-3 items-center">
+                        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-muted/25 text-muted/80 bg-foreground/[0.01]">
+                          ICD-10: {d.kode}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-muted/60 hidden sm:inline">
+                          {d.kategori}
+                        </span>
+                      </div>
                     </div>
-                    <div className={cn(typeGovernance.bodySm, 'mt-1 line-clamp-1 text-xs text-muted/80')}>
-                      {d.definisi}
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 gap-3 items-center">
-                    <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-muted/25 text-muted/80 bg-foreground/[0.01]">
-                      ICD-10: {d.kode}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-muted/60 hidden sm:inline">
-                      {d.kategori}
-                    </span>
-                  </div>
+                  </button>
+                  <Link
+                    href={`/sentrapedia/${slug}`}
+                    aria-label={`Buka halaman referensi lengkap ${d.nama}`}
+                    className="shrink-0 inline-flex items-center gap-1 border border-muted/25 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-widest text-muted/80 transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <span>Detail</span>
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </Link>
                 </div>
-              </button>
-            ))}
+              )
+            })}
             {filtered.length === 0 && (
               <div className="py-20 text-center border border-dashed border-muted/20 my-4">
                 <div className="font-jakarta text-lg font-semibold text-white">
@@ -733,6 +761,15 @@ export default function SentrapediaPage() {
                       {ref}
                     </span>
                   ))}
+                </div>
+                <div className="mt-5">
+                  <Link
+                    href={`/sentrapedia/${getDiseaseSlug(selectedDisease)}`}
+                    className="inline-flex items-center gap-2 border border-accent bg-accent/10 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-accent transition-colors hover:bg-accent hover:text-white"
+                  >
+                    <span>Buka Halaman Referensi Lengkap</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </div>

@@ -153,6 +153,8 @@ test('lib/seo.ts exports exact symbols and enforces clean #founder / #organizati
     'buildSentraWikiJsonLd',
     'buildEkosistemJsonLd',
     'buildInsightsJsonLd',
+    'buildDiseaseJsonLd',
+    'slugifyDiseaseName',
   ].sort()
 
   assert.deepEqual(Object.keys(seoMod).sort(), expectedExports)
@@ -238,4 +240,56 @@ test('app/not-found.tsx exists and contains primary recovery links', () => {
     assert.ok(code.includes(`'${href}'`) || code.includes(`"${href}"`), `Missing recovery link ${href}`)
   }
   assert.match(code, /<h1[\s>]/, 'app/not-found.tsx must render an h1 heading')
+})
+
+test('all 144 Sentrapedia diseases produce unique slugs and valid MedicalCondition JSON-LD', async () => {
+  const { DISEASES } = await import('../components/sentrapedia/diseases-data.ts')
+  const seoMod = await import('../lib/seo.ts')
+
+  assert.equal(DISEASES.length, 144, 'Expected exactly 144 SKDI 4A diseases')
+
+  const seen = new Set()
+  for (const disease of DISEASES) {
+    const slug = seoMod.slugifyDiseaseName(disease.nama)
+    assert.ok(slug.length > 0, `Empty slug for disease #${disease.id}`)
+    assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `Invalid URL slug: ${slug}`)
+    assert.equal(seen.has(slug), false, `Duplicate slug detected: ${slug}`)
+    seen.add(slug)
+  }
+
+  const sample = DISEASES[0]
+  const sampleSlug = seoMod.slugifyDiseaseName(sample.nama)
+  const graph = seoMod.buildDiseaseJsonLd({
+    disease: sample,
+    slug: sampleSlug,
+    categoryName: sample.kategori,
+  })
+
+  const webPage = graph['@graph'].find((n) => n['@type'] === 'MedicalWebPage')
+  const condition = graph['@graph'].find((n) => n['@type'] === 'MedicalCondition')
+  const breadcrumb = graph['@graph'].find((n) => n['@type'] === 'BreadcrumbList')
+
+  assert.ok(webPage, 'Missing MedicalWebPage node')
+  assert.ok(condition, 'Missing MedicalCondition node')
+  assert.ok(breadcrumb, 'Missing BreadcrumbList node')
+  assert.equal(condition.code.codingSystem, 'ICD-10')
+  assert.equal(condition.code.codeValue, sample.kode)
+  assert.ok(Array.isArray(condition.signOrSymptom) && condition.signOrSymptom.length > 0)
+  assert.equal(webPage.author['@id'], seoMod.FOUNDER_ID)
+  assert.equal(webPage.publisher['@id'], seoMod.ORG_ID)
+  assert.equal(breadcrumb.itemListElement.length, 3)
+})
+
+test('app/sentrapedia/[slug]/page.tsx exports SSG hooks and sitemap includes all 144 disease URLs', async () => {
+  const pagePath = path.join(repoRoot, 'app', 'sentrapedia', '[slug]', 'page.tsx')
+  assert.ok(fs.existsSync(pagePath), 'Expected app/sentrapedia/[slug]/page.tsx to exist')
+
+  const pageCode = fs.readFileSync(pagePath, 'utf8')
+  assert.match(pageCode, /export\s+const\s+dynamicParams\s*=\s*false/, 'dynamicParams must be false for real 404s')
+  assert.match(pageCode, /export\s+async\s+function\s+generateStaticParams/, 'Must export generateStaticParams')
+  assert.match(pageCode, /export\s+async\s+function\s+generateMetadata/, 'Must export generateMetadata')
+
+  const sitemapCode = fs.readFileSync(path.join(repoRoot, 'app', 'sitemap.ts'), 'utf8')
+  assert.match(sitemapCode, /DISEASES\.map/, 'app/sitemap.ts must expand all DISEASES into sitemap entries')
+  assert.match(sitemapCode, /\/sentrapedia\/\$\{getDiseaseSlug/, 'app/sitemap.ts must build /sentrapedia/<slug> URLs')
 })
