@@ -47,8 +47,7 @@ Thumbs.db
 *.code-workspace
 
 # ---- AI GOVERNANCE & AGENT FOLDERS (DO NOT PUSH) ----
-# AGENTS.md remains tracked for repository/SRDS compliance.
-.agents/
+# AGENTS.md and .agents/ (CONTEXT, DECISIONS, HANDOFF) stay tracked; Gaffer decided on 2026-12-09.
 .agent/
 .ai/
 .antigravity/
