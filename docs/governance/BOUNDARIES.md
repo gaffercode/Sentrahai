@@ -9,7 +9,7 @@
 - **Dual Operating Mode**:
   - Within the enclosing Sentra monorepo (`projects/healthcare/sentrahai`), root SAFRS v1.1 governance, `.safrs/policy.json`, domain healthcare rules (`projects/healthcare/AGENTS.md`), and [AGENTS.md](../../AGENTS.md) apply.
   - As a standalone capsule/repository, [package.json](../../package.json), [pnpm-workspace.yaml](../../pnpm-workspace.yaml), [pnpm-lock.yaml](../../pnpm-lock.yaml), and [project.contract.json](../../project.contract.json) keep all runtime, build, lint, typecheck, and test lifecycles self-contained with zero parent-monorepo dependencies.
-- **Directory vs Contract ID Note**: [project.contract.json](../../project.contract.json) declares `"id": "healthcare/sentraverse"`, while the current folder path is `projects/healthcare/sentrahai`.
+- **Directory vs Contract ID Note**: [project.contract.json](../../project.contract.json) declares `"id": "healthcare/sentrahai"`, matching the folder path `projects/healthcare/sentrahai`.
 - **License Governance Note**: [LICENSE](../../LICENSE) specifies a **Proprietary Software License** (Sentra Healthcare Solutions), whereas [package.json](../../package.json) contains `"license": "ISC"`. Formal reconciliation awaits Chief decision.
 
 ---
